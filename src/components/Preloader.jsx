@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Cpu } from 'lucide-react';
-import { MOTION_TUNING } from '../utils/motionConfig';
+import { IGLOO_EASE, MOTION_TUNING } from '../utils/motionConfig';
 
 /**
- * Minimal Apple-inspired Preloader (Pure #000000 stage + single #2997ff accent)
- * Counts 0–100% smoothly then reveals the app with a fluid circular iris.
+ * Igloo.inc-Inspired Minimal Glacial Preloader (< 1.5s)
+ * Features monospace 00% -> 100% counter, corner crosshairs (+), and smooth atmospheric dissolve.
  */
 export default function Preloader({ onFinish }) {
   const reducedMotion = useReducedMotion();
@@ -36,7 +36,7 @@ export default function Preloader({ onFinish }) {
         setTimeout(() => {
           setVisible(false);
           onFinish?.();
-        }, 160);
+        }, 120);
       }
     };
 
@@ -44,35 +44,48 @@ export default function Preloader({ onFinish }) {
     return () => cancelAnimationFrame(rafId);
   }, [reducedMotion, onFinish]);
 
+  const padded = String(count).padStart(2, '0');
+
   return (
     <AnimatePresence>
       {visible && (
         <motion.div
           key="preloader"
-          initial={{ clipPath: 'circle(150% at 50% 50%)' }}
+          initial={{ opacity: 1 }}
           exit={{
-            clipPath: 'circle(0% at 50% 50%)',
-            transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
+            opacity: 0,
+            scale: 1.03,
+            transition: { duration: 0.45, ease: IGLOO_EASE },
           }}
           aria-live="polite"
           aria-label={`Loading Smart Classroom Portal ${count}%`}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black text-[#f5f5f7]"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0E1116] text-[#F0F4F8]"
         >
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1c1c1e] border border-white/10 text-[#2997ff]">
-            <Cpu className="h-8 w-8" />
-          </div>
+          <div className="igloo-grid-bg pointer-events-none absolute inset-0 opacity-60" />
+          <div className="igloo-fog pointer-events-none absolute inset-0" />
 
-          <p className="mt-5 font-display text-xs font-medium uppercase tracking-[0.26em] text-[#a1a1a6]">
-            AetherRoom
-          </p>
+          {/* Corner HUD Crosshairs */}
+          <span aria-hidden="true" className="pointer-events-none absolute left-6 top-6 font-mono text-xs text-[#9BA8B4]/60">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute right-6 top-6 font-mono text-xs text-[#9BA8B4]/60">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-6 left-6 font-mono text-xs text-[#9BA8B4]/60">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-6 right-6 font-mono text-xs text-[#9BA8B4]/60">+</span>
 
-          <div className="mt-4 flex w-56 flex-col items-center">
-            <span className="font-display text-4xl font-semibold tracking-tight tabular-nums">
-              {count}%
+          <div className="relative z-10 flex w-64 flex-col items-center border border-[#B8C4CF]/15 bg-[#181D24]/70 px-8 py-7 backdrop-blur-md">
+            <div className="flex h-12 w-12 items-center justify-center border border-[#B8C4CF]/25 bg-[#0E1116] text-[#F0F4F8]">
+              <Cpu className="h-5 w-5" />
+            </div>
+
+            <p className="mt-4 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#9BA8B4]">
+              00 // AetherRoom
+            </p>
+
+            <span className="mt-3 font-mono text-4xl font-semibold tracking-tight text-[#F0F4F8] tabular-nums">
+              {padded}%
             </span>
-            <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-white/10">
+
+            <div className="mt-4 h-[1px] w-full overflow-hidden bg-[#B8C4CF]/15">
               <div
-                className="h-full rounded-full bg-[#2997ff] transition-all duration-75"
+                className="h-full bg-[#F0F4F8] transition-all duration-75"
                 style={{ width: `${count}%` }}
               />
             </div>

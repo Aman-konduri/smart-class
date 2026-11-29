@@ -403,10 +403,10 @@ export default function Scene3D({ className = 'h-72 w-full' }) {
       className={`relative overflow-hidden rounded-3xl ${className}`}
       title="Move cursor to push classroom objects, or click the lightbulb & fan"
     >
-      {/* Subtle Apple studio radial spotlight behind floating hardware */}
+      {/* Subtle glacial studio radial fog behind floating hardware */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_50%_48%,rgba(41,151,255,0.14),transparent_68%)] mix-blend-screen"
+        className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_50%_48%,rgba(184,196,207,0.16),transparent_68%)] mix-blend-screen"
       />
 
       <WebGLErrorBoundary>

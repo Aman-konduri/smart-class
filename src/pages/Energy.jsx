@@ -19,6 +19,7 @@ import { ENERGY_DATASETS } from '../data/mockData';
 import { useClassroom } from '../hooks/useClassroom';
 import StatCard from '../components/StatCard';
 import ChartCard, { CustomChartTooltip } from '../components/ChartCard';
+import TextScramble from '../components/TextScramble';
 
 const PERIODS = [
   { id: 'day', label: 'Day' },
@@ -40,12 +41,13 @@ export default function Energy() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-            Energy Consumption
+          <span className="hud-index block">03 // POWER ANALYTICS</span>
+          <h1 className="mt-1 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
+            <TextScramble text="Energy Consumption" trigger="mount" />
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Smart sub-meter monitoring across lighting, HVAC fans, and AV equipment
           </p>
         </div>
@@ -53,7 +55,7 @@ export default function Energy() {
         <div
           role="group"
           aria-label="Select energy reporting period"
-          className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 dark:border-slate-800 dark:bg-navy-900"
+          className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 backdrop-blur-md"
         >
           {PERIODS.map((p) => (
             <button
@@ -61,10 +63,10 @@ export default function Energy() {
               type="button"
               onClick={() => setPeriod(p.id)}
               aria-pressed={period === p.id}
-              className={`min-h-[44px] rounded-lg px-4 py-1.5 text-xs font-semibold transition md:min-h-0 ${
+              className={`min-h-[44px] rounded-md px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.08em] transition md:min-h-0 ${
                 period === p.id
-                  ? 'bg-gradient-to-r from-electric-600 to-tealaccent-500 text-white shadow'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-[var(--text)] text-[var(--bg)] shadow'
+                  : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
               {p.label}

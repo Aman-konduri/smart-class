@@ -20,13 +20,19 @@ export default function DeviceToggle({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 16, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true }}
-      whileHover={reducedMotion ? undefined : { y: -3, scale: 1.01 }}
+      whileHover={reducedMotion ? undefined : { y: -2 }}
       transition={APPLE_SPRING}
-      className="glass-card p-5"
+      className="glass-card relative p-5"
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-2.5 top-2 select-none font-mono text-[10px] text-[var(--muted)]/40"
+      >
+        +
+      </span>
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3.5">
           <div

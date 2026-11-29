@@ -47,19 +47,25 @@ export function CustomChartTooltip({ active, payload, label, unit = '' }) {
 export default function ChartCard({ title, subtitle, action, children }) {
   return (
     <motion.section
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y: 20, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-24px' }}
       transition={APPLE_SPRING}
-      className="glass-card flex flex-col p-6"
+      className="glass-card relative flex flex-col p-6"
     >
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-3 top-2.5 select-none font-mono text-[10px] text-[var(--muted)]/45"
+      >
+        +
+      </span>
       <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="font-display text-lg font-semibold tracking-tight text-[var(--text)]">
             {title}
           </h2>
           {subtitle && (
-            <p className="mt-0.5 text-xs text-[var(--muted)]">{subtitle}</p>
+            <p className="mt-0.5 font-mono text-[11px] text-[var(--muted)]">{subtitle}</p>
           )}
         </div>
         {action && <div>{action}</div>}

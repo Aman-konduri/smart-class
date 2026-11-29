@@ -6,6 +6,8 @@ import { useAuth } from '../hooks/useAuth';
 import { DEMO_TEACHER } from '../data/mockData';
 import { APPLE_SPRING } from '../utils/motionConfig';
 import Magnetic from '../components/Magnetic';
+import TextScramble from '../components/TextScramble';
+import HudFrame from '../components/HudFrame';
 
 const Scene3D = lazy(() => import('../components/Scene3D'));
 
@@ -54,70 +56,73 @@ export default function Login() {
   };
 
   return (
-    <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-black px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] text-[#f5f5f7] sm:py-12">
-      {/* Subtle Apple-style soft radial halo behind hero only */}
+    <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[#0E1116]/85 px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] text-[#F0F4F8] sm:py-12">
+      {/* Subtle glacial radial fog halo */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_45%,rgba(41,151,255,0.14),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_45%,rgba(184,196,207,0.14),transparent_62%)]"
       />
 
       <div className="relative z-10 grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        {/* Left Hero Column with Huge Apple Typography + Lusion Physics 3D */}
+        {/* Left Hero Column with Technical Grotesque Typography + Glacial 3D Stage */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 20, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={APPLE_SPRING}
           className="lg:col-span-7"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#1c1c1e] px-3.5 py-1.5 text-xs font-medium text-[#a1a1a6]">
-            <ShieldCheck className="h-4 w-4 text-[#2997ff]" />
+          <div className="inline-flex items-center gap-2 rounded-lg border border-[#B8C4CF]/20 bg-[#181D24]/75 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9BA8B4] backdrop-blur-md">
+            <ShieldCheck className="h-4 w-4 text-[#F0F4F8]" />
             Faculty-Only Smart Campus Portal
           </div>
 
-          <h1 className="hero-headline mt-6 font-display text-[#f5f5f7]">
-            Classroom.{' '}
-            <span className="bg-gradient-to-b from-white to-[#2997ff] bg-clip-text text-transparent">
-              Reimagined.
+          <h1 className="hero-headline mt-6 font-display text-[#F0F4F8]">
+            <TextScramble text="Classroom." trigger="mount" />{' '}
+            <span className="bg-gradient-to-b from-[#F0F4F8] to-[#9BA8B4] bg-clip-text text-transparent">
+              <TextScramble text="Reimagined." trigger="mount" durationMs={460} />
             </span>
           </h1>
 
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#a1a1a6]">
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#9BA8B4]">
             Real-time occupancy sensing, effortless climate and lighting control,
             and instant RFID attendance—crafted exclusively for teaching faculty.
           </p>
 
-          {/* Floating 3D Hardware Stage with Soft Studio Shadow */}
-          <div className="mt-8 rounded-3xl border border-white/10 bg-gradient-to-b from-[#1c1c1e] to-black p-2 shadow-[0_32px_80px_rgba(0,0,0,0.9)]">
-            <Suspense
-              fallback={
-                <div className="flex h-64 w-full animate-pulse items-center justify-center rounded-2xl bg-[#1c1c1e] text-xs font-medium text-[#a1a1a6] sm:h-72">
-                  Preparing 3D Classroom Hardware...
-                </div>
-              }
-            >
-              <Scene3D className="h-64 w-full sm:h-72" />
-            </Suspense>
-          </div>
+          {/* Floating 3D Hardware Stage with Glacial HUD Framing */}
+          <HudFrame indexLabel="01 // SPATIAL HARDWARE" metaRight="INTERACTIVE 3D" animateReveal={false} className="mt-8">
+            <div className="rounded-xl border border-[#B8C4CF]/15 bg-gradient-to-b from-[#181D24]/85 to-[#0E1116]/90 p-2 shadow-[0_32px_80px_rgba(0,0,0,0.75)] backdrop-blur-md">
+              <Suspense
+                fallback={
+                  <div className="flex h-64 w-full animate-pulse items-center justify-center rounded-lg bg-[#181D24] font-mono text-xs text-[#9BA8B4] sm:h-72">
+                    Preparing 3D Classroom Hardware...
+                  </div>
+                }
+              >
+                <Scene3D className="h-64 w-full sm:h-72" />
+              </Suspense>
+            </div>
+          </HudFrame>
         </motion.div>
 
-        {/* Right Calm Apple Sign-In Card (#1c1c1e) */}
+        {/* Right Glacial Frosted Sign-In Card */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 24, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...APPLE_SPRING, delay: 0.08 }}
           className="lg:col-span-5"
         >
-          <div className="rounded-3xl border border-white/10 bg-[#1c1c1e] p-6 shadow-2xl sm:p-10">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#2997ff] text-white">
-                <Cpu className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className="font-display text-xl font-semibold tracking-tight text-white">
-                  Teacher Portal
-                </h2>
-                <p className="text-xs text-[#a1a1a6]">
-                  Authorized Faculty Sign-In Only
+          <HudFrame indexLabel="02 // ACCESS GATE" metaRight="AUTH" animateReveal={false}>
+            <div className="rounded-xl border border-[#B8C4CF]/20 bg-[#181D24]/80 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#B8C4CF]/25 bg-[#0E1116] text-[#F0F4F8]">
+                  <Cpu className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="font-display text-xl font-semibold tracking-tight text-[#F0F4F8]">
+                    Teacher Portal
+                  </h2>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#9BA8B4]">
+                    Authorized Faculty Sign-In Only
                 </p>
               </div>
             </div>
@@ -209,7 +214,8 @@ export default function Login() {
                 Password: {DEMO_TEACHER.password}
               </p>
             </div>
-          </div>
+            </div>
+          </HudFrame>
         </motion.div>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { useClassroom } from '../hooks/useClassroom';
 import Modal from '../components/Modal';
 import Magnetic from '../components/Magnetic';
 import { EmptyState } from '../components/FeedbackStates';
+import TextScramble from '../components/TextScramble';
 
 const EMPTY_FORM = {
   id: null,
@@ -65,12 +66,13 @@ export default function Notices() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-            Classroom Notices
+          <span className="hud-index block">04 // BROADCAST FEED</span>
+          <h1 className="mt-1 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
+            <TextScramble text="Classroom Notices" trigger="mount" />
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             Broadcast schedules, lab advisories, and smart-board announcements
           </p>
         </div>

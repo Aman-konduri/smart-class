@@ -23,6 +23,8 @@ import StatCard from '../components/StatCard';
 import ChartCard, { CustomChartTooltip } from '../components/ChartCard';
 import DataTable from '../components/DataTable';
 import Magnetic from '../components/Magnetic';
+import TextScramble from '../components/TextScramble';
+import HudFrame from '../components/HudFrame';
 
 /**
  * Attendance Page (Light-touch motion for fast table readability)
@@ -141,12 +143,13 @@ export default function Attendance() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-5">
         <div>
-          <h1 className="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-            Classroom Attendance
+          <span className="hud-index block">02 // ATTENDANCE LOGS</span>
+          <h1 className="mt-1 font-display text-2xl font-bold text-[var(--text)] sm:text-3xl">
+            <TextScramble text="Classroom Attendance" trigger="mount" />
           </h1>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+          <p className="mt-1 text-sm text-[var(--muted)]">
             RFID badge check-ins, subject filters, and instant CSV sheet export
           </p>
         </div>
@@ -159,7 +162,7 @@ export default function Attendance() {
             className="btn-primary min-h-[44px] w-full sm:w-auto md:min-h-0"
           >
             <Download className="h-4 w-4" />
-            Export CSV
+            <TextScramble text="Export CSV" trigger="hover" />
           </button>
         </Magnetic>
       </div>

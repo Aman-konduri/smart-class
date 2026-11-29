@@ -3,46 +3,55 @@
 @tailwind utilities;
 
 /**
- * Apple-Inspired Design System CSS Variables (Light & Dark Themes)
- * Single accent colour (#0071e3 light / #2997ff dark) + calm neutral surfaces.
+ * Igloo.inc-Inspired Glacial Brutalist-Minimalism Design System
+ * Cool frosted slate grays (#9BA8B4, #B8C4CF), deep glacial charcoal (#0E1116, #181D24),
+ * crisp ice-white (#F0F4F8), translucent blurred glass, and hairline 1px borders.
  */
 :root {
-  --bg: #f5f5f7;
-  --card: #ffffff;
-  --surface-subtle: #ebebef;
-  --nav-bg: rgba(245, 245, 247, 0.78);
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --border: rgba(29, 29, 31, 0.09);
-  --accent: #0071e3;
-  --accent-hover: #0077ed;
-  --accent-soft: rgba(0, 113, 227, 0.1);
-  --status-green: #30d158;
-  --status-amber: #ff9f0a;
-  --status-red: #ff453a;
+  --bg: #e6ecf2;
+  --bg-elevated: #f0f4f8;
+  --card: rgba(255, 255, 255, 0.62);
+  --card-solid: #f4f7fa;
+  --surface-subtle: rgba(14, 17, 22, 0.055);
+  --nav-bg: rgba(230, 236, 242, 0.82);
+  --text: #0e1116;
+  --muted: #52606d;
+  --border: rgba(14, 17, 22, 0.13);
+  --border-hover: rgba(14, 17, 22, 0.34);
+  --accent: #181d24;
+  --accent-hover: #0e1116;
+  --accent-soft: rgba(24, 29, 36, 0.08);
+  --grid-line: rgba(14, 17, 22, 0.045);
+  --status-green: #16a34a;
+  --status-amber: #d97706;
+  --status-red: #dc2626;
 }
 
 .dark {
-  --bg: #000000;
-  --card: #1c1c1e;
-  --surface-subtle: #2c2c2e;
-  --nav-bg: rgba(0, 0, 0, 0.72);
-  --text: #f5f5f7;
-  --muted: #a1a1a6;
-  --border: rgba(255, 255, 255, 0.11);
-  --accent: #2997ff;
-  --accent-hover: #47a6ff;
-  --accent-soft: rgba(41, 151, 255, 0.14);
-  --status-green: #30d158;
-  --status-amber: #ff9f0a;
-  --status-red: #ff453a;
+  --bg: #0e1116;
+  --bg-elevated: #181d24;
+  --card: rgba(255, 255, 255, 0.06);
+  --card-solid: #151a22;
+  --surface-subtle: rgba(184, 196, 207, 0.08);
+  --nav-bg: rgba(14, 17, 22, 0.78);
+  --text: #f0f4f8;
+  --muted: #9ba8b4;
+  --border: rgba(184, 196, 207, 0.14);
+  --border-hover: rgba(240, 244, 248, 0.36);
+  --accent: #b8c4cf;
+  --accent-hover: #f0f4f8;
+  --accent-soft: rgba(184, 196, 207, 0.12);
+  --grid-line: rgba(184, 196, 207, 0.045);
+  --status-green: #5ce1a8;
+  --status-amber: #f0b866;
+  --status-red: #f06c6c;
 }
 
 @layer base {
   html {
     background-color: var(--bg);
     color: var(--text);
-    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+    font-family: 'Inter', 'Space Grotesk', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -50,6 +59,7 @@
   body {
     background-color: var(--bg);
     color: var(--text);
+    position: relative;
   }
 
   /* Lenis smooth scroll base */
@@ -79,60 +89,118 @@
 }
 
 @layer components {
-  /* Calm Apple-style surface card */
+  /* Subtle Architectural Grid Background */
+  .igloo-grid-bg {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  /* Atmospheric Glacial Fog Gradients */
+  .igloo-fog {
+    background:
+      radial-gradient(ellipse 70% 50% at 15% 10%, rgba(184, 196, 207, 0.11), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 85% 85%, rgba(155, 168, 180, 0.09), transparent 65%);
+  }
+
+  /* Subtle Ambient Film-Grain / Noise Overlay */
+  .igloo-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+  }
+
+  /* Translucent Frosted Glacial Glass Surface with Hairline 1px Border & Border-Glow Hover */
   .glass-card {
     background-color: var(--card);
     border: 1px solid var(--border);
-    @apply rounded-3xl transition-shadow duration-300 shadow-apple dark:shadow-apple-dark;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition:
+      border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+    @apply rounded-xl shadow-apple dark:shadow-apple-dark;
   }
 
-  /* Sticky Frosted-Glass Apple Navbar */
+  .glass-card:hover {
+    border-color: var(--border-hover);
+  }
+
+  /* Sticky Frosted-Glass Glacial HUD Navbar */
   .apple-frosted-nav {
     background-color: var(--nav-bg);
     border-bottom: 1px solid var(--border);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(140%) blur(14px);
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
   }
 
-  /* Huge Apple Hero Display Headline (40px -> 80px) */
+  /* Technical Grotesque Display Headline (40px -> 78px) */
   .hero-headline {
-    font-size: clamp(2.5rem, 6vw, 5rem);
-    letter-spacing: -0.03em;
-    line-height: 1.04;
-    font-weight: 700;
+    font-size: clamp(2.5rem, 5.8vw, 4.85rem);
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    font-weight: 600;
   }
 
-  /* Gradient reserved sparingly for hero headline only */
+  /* Crisp Ice-White to Frosted-Slate Gradient for Hero Headline */
   .hero-headline-gradient {
-    background: linear-gradient(180deg, var(--text) 0%, var(--accent) 135%);
+    background: linear-gradient(180deg, var(--text) 15%, var(--muted) 125%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
 
-  .input-field {
-    background-color: var(--card);
-    color: var(--text);
-    border: 1px solid var(--border);
-    @apply w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition
-      placeholder:text-[var(--muted)]
-      focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)];
+  /* Monospace HUD Index Badge (e.g. 01 // SECTION) */
+  .hud-index {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
-  /* Solid Single-Accent Apple Pill/Rounded Button with Press Shrink */
+  .input-field {
+    background-color: var(--card-solid);
+    color: var(--text);
+    border: 1px solid var(--border);
+    transition:
+      border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    @apply w-full rounded-lg px-3.5 py-2.5 text-sm outline-none
+      placeholder:text-[var(--muted)]
+      focus:border-[var(--border-hover)] focus:ring-2 focus:ring-[var(--accent-soft)];
+  }
+
+  /* Primary Brutalist-Minimal Button (Crisp Ice-White in Dark, Deep Charcoal in Light) */
   .btn-primary {
-    background-color: var(--accent);
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white
-      transition-all duration-200 hover:brightness-110 active:scale-[0.97]
+    background-color: var(--text);
+    color: var(--bg);
+    border: 1px solid transparent;
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 220ms ease;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em]
+      hover:shadow-[0_0_24px_rgba(184,196,207,0.28)] active:scale-[0.97]
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2
-      dark:focus-visible:ring-offset-black disabled:opacity-45 disabled:pointer-events-none;
+      dark:focus-visible:ring-offset-[#0E1116] disabled:opacity-45 disabled:pointer-events-none;
   }
 
   .btn-secondary {
-    background-color: var(--surface-subtle);
+    background-color: var(--card);
     color: var(--text);
     border: 1px solid var(--border);
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium
-      transition-all duration-200 hover:brightness-95 dark:hover:brightness-110 active:scale-[0.97]
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition:
+      transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em]
+      hover:border-[var(--border-hover)] hover:bg-[var(--surface-subtle)] active:scale-[0.97]
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)];
   }
 }
@@ -142,12 +210,12 @@
 }
 
 .recharts-tooltip-wrapper {
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease !important;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), opacity 150ms ease !important;
 }
 
 /* ============================================================================
    MOBILE-ONLY OVERRIDES (Screens <= 768px and <= 480px)
-   Desktop layout (1024px+) and colours/fonts remain completely untouched.
+   Desktop layout (1024px+) stays unchanged; heavy blur degrades gracefully on mobile.
    ============================================================================ */
 @media (max-width: 768px) {
   html,
@@ -157,7 +225,12 @@
     font-size: 16px;
   }
 
-  /* Scale headings with clamp() so they never overflow on narrow screens */
+  /* Degrade heavy backdrop blur on mobile GPUs for smooth 60fps */
+  .glass-card {
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+
   .hero-headline {
     font-size: clamp(2rem, 8.5vw, 3.25rem);
     line-height: 1.08;
@@ -193,16 +266,16 @@
     width: 28px;
     height: 28px;
     border-radius: 9999px;
-    background: var(--accent);
+    background: var(--text);
     cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
   input[type='range']::-moz-range-thumb {
     width: 28px;
     height: 28px;
     border-radius: 9999px;
-    background: var(--accent);
+    background: var(--text);
     border: none;
     cursor: pointer;
   }
@@ -210,6 +283,6 @@
 
 @media (max-width: 480px) {
   .glass-card {
-    border-radius: 1.25rem;
+    border-radius: 0.75rem;
   }
 }

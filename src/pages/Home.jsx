@@ -32,6 +32,8 @@ import AppleFeatures from '../components/AppleFeatures';
 import LiveRoomIso from '../components/LiveRoomIso';
 import HorizontalFeatures from '../components/HorizontalFeatures';
 import { SkeletonGrid, ErrorState } from '../components/FeedbackStates';
+import TextScramble from '../components/TextScramble';
+import HudFrame from '../components/HudFrame';
 
 const Scene3D = lazy(() => import('../components/Scene3D'));
 
@@ -72,27 +74,30 @@ export default function Home() {
   const absentPct = Math.max(0, 100 - presentPct - latePct);
 
   const aqiMeta = getAqiMeta(currentRoom.aqi);
-  const accentColor = theme === 'dark' ? '#2997ff' : '#0071e3';
-  const axisColor = theme === 'dark' ? '#a1a1a6' : '#6e6e73';
-  const gridColor = theme === 'dark' ? 'rgba(255,255,255,0.08)' : 'rgba(29,29,31,0.08)';
+  const accentColor = theme === 'dark' ? '#B8C4CF' : '#181D24';
+  const axisColor = theme === 'dark' ? '#9BA8B4' : '#52606D';
+  const gridColor = theme === 'dark' ? 'rgba(184,196,207,0.10)' : 'rgba(14,17,22,0.09)';
 
   return (
     <div className="space-y-10 md:space-y-16">
-      {/* Apple-Style Centered Hero with Huge Typography & Product Visual Stage */}
+      {/* Glacial Brutalist-Minimal Hero with Technical Typography & Spatial 3D Stage */}
       <section className="pt-4 text-center sm:pt-8">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 18, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={APPLE_SPRING}
           className="mx-auto max-w-4xl"
         >
-          <p className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-1 text-xs font-medium text-[var(--muted)]">
-            <span className="h-2 w-2 rounded-full bg-[#30d158]" />
+          <p className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)] backdrop-blur-md">
+            <span className="h-2 w-2 rounded-full bg-[var(--status-green)]" />
             Live Telemetry • {currentRoom.id} • Eco Auto-Mode {autoMode ? 'On' : 'Manual'}
           </p>
 
           <h1 className="hero-headline hero-headline-gradient mt-5 font-display">
-            {currentRoom.name.split('•')[1]?.trim() || currentRoom.name}
+            <TextScramble
+              text={currentRoom.name.split('•')[1]?.trim() || currentRoom.name}
+              trigger="mount"
+            />
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
@@ -102,59 +107,60 @@ export default function Home() {
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Magnetic>
               <Link to="/control" className="btn-primary min-h-[44px] md:min-h-0">
-                Open Room Controls
+                <TextScramble text="Open Room Controls" trigger="hover" />
                 <ArrowUpRight className="h-4 w-4" />
               </Link>
             </Magnetic>
             <Magnetic>
               <Link to="/attendance" className="btn-secondary min-h-[44px] md:min-h-0">
-                Attendance Log
+                <TextScramble text="Attendance Log" trigger="hover" />
               </Link>
             </Magnetic>
           </div>
         </motion.div>
 
-        {/* Large Centered Product-Style Visual Stage (Soft Gradient + Subtle Glow + Contact Shadow) */}
+        {/* Large Centered Spatial Visual Stage with Glacial HUD Framing */}
         <motion.div
-          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          initial={{ opacity: 0, y: 24, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ ...APPLE_SPRING, delay: 0.1 }}
           className="relative mx-auto mt-10 max-w-5xl"
         >
-          <div className="relative overflow-hidden rounded-3xl border border-[var(--border)] bg-gradient-to-b from-[#0b1320] via-[#060910] to-black p-3 shadow-[0_32px_70px_-20px_rgba(0,0,0,0.45)] sm:p-5">
-            {/* Soft radial studio glow behind centered hardware */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(41,151,255,0.18),transparent_65%)]"
-            />
+          <HudFrame indexLabel="01 // HARDWARE STAGE" metaRight="LIVE 3D" animateReveal={false}>
+            <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-b from-[#181D24]/90 via-[#12161D]/95 to-[#0E1116] p-3 shadow-[0_32px_70px_-20px_rgba(0,0,0,0.65)] sm:p-5">
+              {/* Soft radial glacial mist behind centered hardware */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(184,196,207,0.16),transparent_65%)]"
+              />
 
-            {/* Segmented Mode Switcher: Interactive 3D vs Studio Visual */}
-            <div className="relative z-20 mb-3 flex justify-center">
-              <div className="inline-flex rounded-full border border-white/10 bg-black/60 p-1 backdrop-blur-md">
-                <button
-                  type="button"
-                  onClick={() => setHeroMode('3d')}
-                  className={`min-h-[44px] rounded-full px-4 py-1 text-xs font-medium transition md:min-h-0 md:px-3.5 ${
-                    heroMode === '3d'
-                      ? 'bg-[#2997ff] text-white'
-                      : 'text-[#a1a1a6] hover:text-white'
-                  }`}
-                >
-                  Interactive 3D
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHeroMode('studio')}
-                  className={`min-h-[44px] rounded-full px-4 py-1 text-xs font-medium transition md:min-h-0 md:px-3.5 ${
-                    heroMode === 'studio'
-                      ? 'bg-[#2997ff] text-white'
-                      : 'text-[#a1a1a6] hover:text-white'
-                  }`}
-                >
-                  Studio Visual
-                </button>
+              {/* Segmented Mode Switcher: Interactive 3D vs Studio Visual */}
+              <div className="relative z-20 mb-3 flex justify-center">
+                <div className="inline-flex rounded-lg border border-[#B8C4CF]/20 bg-[#0E1116]/75 p-1 backdrop-blur-md">
+                  <button
+                    type="button"
+                    onClick={() => setHeroMode('3d')}
+                    className={`min-h-[44px] rounded-md px-4 py-1 font-mono text-[11px] uppercase tracking-[0.1em] transition md:min-h-0 md:px-3.5 ${
+                      heroMode === '3d'
+                        ? 'bg-[#F0F4F8] text-[#0E1116] font-semibold'
+                        : 'text-[#9BA8B4] hover:text-[#F0F4F8]'
+                    }`}
+                  >
+                    Interactive 3D
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroMode('studio')}
+                    className={`min-h-[44px] rounded-md px-4 py-1 font-mono text-[11px] uppercase tracking-[0.1em] transition md:min-h-0 md:px-3.5 ${
+                      heroMode === 'studio'
+                        ? 'bg-[#F0F4F8] text-[#0E1116] font-semibold'
+                        : 'text-[#9BA8B4] hover:text-[#F0F4F8]'
+                    }`}
+                  >
+                    Studio Visual
+                  </button>
+                </div>
               </div>
-            </div>
 
             {heroMode === '3d' ? (
               <Suspense
@@ -176,29 +182,31 @@ export default function Home() {
                 priority
               />
             )}
-          </div>
+            </div>
+          </HudFrame>
 
-          {/* Subtle floating studio shadow underneath hero frame */}
+          {/* Subtle floating glacial shadow underneath hero frame */}
           <div
             aria-hidden="true"
-            className="mx-auto mt-3 h-4 w-3/4 rounded-full bg-black/20 blur-xl dark:bg-[#2997ff]/15"
+            className="mx-auto mt-3 h-4 w-3/4 rounded-full bg-black/25 blur-xl dark:bg-[#B8C4CF]/10"
           />
         </motion.div>
       </section>
 
-      {/* 8 Calm Apple Stat Cards */}
-      <section aria-label="Classroom key metrics">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
-              Live Overview
-            </p>
-            <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--text)] sm:text-3xl">
-              Room Telemetry at a Glance
-            </h2>
+      {/* 8 Glacial HUD Telemetry Stat Cards */}
+      <HudFrame indexLabel="02 // ROOM TELEMETRY" metaRight="LIVE 4S STREAM">
+        <section aria-label="Classroom key metrics">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--muted)]">
+                Live Overview
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-bold tracking-[-0.025em] text-[var(--text)] sm:text-3xl">
+                Room Telemetry at a Glance
+              </h2>
+            </div>
+            <span className="font-mono text-xs text-[var(--muted)]">Updates every 4 seconds</span>
           </div>
-          <span className="text-xs text-[var(--muted)]">Updates every 4 seconds</span>
-        </div>
 
         {isLoadingRoom ? (
           <SkeletonGrid count={8} />
@@ -323,12 +331,16 @@ export default function Home() {
           </div>
         )}
       </section>
+      </HudFrame>
 
       {/* Live Isometric Classroom Digital Twin */}
-      <LiveRoomIso />
+      <HudFrame indexLabel="03 // SPATIAL TWIN" metaRight="SYNCED">
+        <LiveRoomIso />
+      </HudFrame>
 
       {/* Live Trend Chart + Recent Activity */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <HudFrame indexLabel="04 // SIGNAL STREAM & ACTIVITY" metaRight="TELEMETRY">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <ChartCard
             title="Live Temperature & Power Trend"
@@ -420,7 +432,8 @@ export default function Home() {
             </ul>
           </motion.section>
         </div>
-      </div>
+        </div>
+      </HudFrame>
 
       {/* Apple.com-Style Alternating Image + Text Features Section */}
       <AppleFeatures />

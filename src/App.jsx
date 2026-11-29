@@ -10,6 +10,7 @@ import ToastContainer from './components/Toast';
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 import ScrollProgressBar from './components/ScrollProgressBar';
+import GlacialBackground from './components/GlacialBackground';
 
 import Login from './pages/Login';
 import Home from './pages/Home';
@@ -34,6 +35,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <AuthProvider>
         <ClassroomProvider>
+          <GlacialBackground />
           <Preloader onFinish={() => setPreloaderDone(true)} />
           <ScrollProgressBar />
           <CustomCursor />

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 
 /**
- * Minimal single-accent Apple Blue scroll progress bar pinned to the top edge.
+ * Igloo.inc-Inspired Hairline Scroll Progress Bar + Subtle HUD Scroll Telemetry
  */
 export default function ScrollProgressBar() {
   const [progress, setProgress] = useState(0);
@@ -26,18 +26,30 @@ export default function ScrollProgressBar() {
     };
   }, []);
 
+  const pctNum = String(Math.round(progress * 100)).padStart(2, '0');
+
   return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2.5px] bg-transparent"
-    >
+    <>
       <div
-        className="h-full origin-left bg-[var(--accent)]"
-        style={{
-          transform: `scaleX(${progress})`,
-          transition: reducedMotion ? 'none' : 'transform 80ms linear',
-        }}
-      />
-    </div>
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 z-[70] h-[2px] bg-[var(--border)]"
+      >
+        <div
+          className="h-full origin-left bg-[var(--text)]"
+          style={{
+            transform: `scaleX(${progress})`,
+            transition: reducedMotion ? 'none' : 'transform 80ms linear',
+          }}
+        />
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed bottom-4 right-5 z-[60] hidden items-center gap-2 border border-[var(--border)] bg-[var(--nav-bg)] px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[var(--muted)] backdrop-blur-md lg:flex"
+      >
+        <span>SCROLL</span>
+        <span className="text-[var(--text)] tabular-nums">{pctNum}%</span>
+      </div>
+    </>
   );
 }

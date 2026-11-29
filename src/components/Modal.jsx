@@ -45,12 +45,12 @@ export default function Modal({ isOpen, onClose, title, children }) {
                 setTimeout(() => e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
               }
             }}
-            className="glass-card relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-b-none rounded-t-3xl p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:p-6"
+            className="relative z-10 max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-b-none rounded-t-2xl border border-[var(--border-hover)] bg-[var(--card-solid)]/95 p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-2xl backdrop-blur-xl sm:rounded-xl sm:p-6"
           >
-            <div className="mb-4 flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
+            <div className="mb-4 flex items-center justify-between border-b border-[var(--border)] pb-3">
               <h2
                 id="modal-heading"
-                className="font-display text-lg font-bold text-slate-900 dark:text-white"
+                className="font-display text-lg font-semibold text-[var(--text)]"
               >
                 {title}
               </h2>
@@ -58,7 +58,7 @@ export default function Modal({ isOpen, onClose, title, children }) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200/60 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 sm:min-h-0 sm:min-w-0 sm:p-1.5"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-[var(--muted)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] sm:min-h-0 sm:min-w-0 sm:p-1.5"
               >
                 <X className="h-5 w-5" />
               </button>

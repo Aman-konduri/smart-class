@@ -64,7 +64,7 @@ export default function DataTable({
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-100/80 dark:border-slate-800 dark:bg-navy-950/60">
+              <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)]">
                 {columns.map((col) => {
                   const isSorted = sortKey === col.key;
                   return (
@@ -74,20 +74,20 @@ export default function DataTable({
                       aria-sort={
                         isSorted ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'
                       }
-                      className="px-4 py-3.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400"
+                      className="px-4 py-3.5 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]"
                     >
                       {col.sortable ? (
                         <button
                           type="button"
                           onClick={() => onSort(col.key)}
-                          className="inline-flex items-center gap-1.5 rounded hover:text-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                          className="inline-flex items-center gap-1.5 rounded hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
                         >
                           <span>{col.label}</span>
                           {isSorted ? (
                             sortDir === 'asc' ? (
-                              <ArrowUp className="h-3.5 w-3.5 text-sky-500" />
+                              <ArrowUp className="h-3.5 w-3.5 text-[var(--text)]" />
                             ) : (
-                              <ArrowDown className="h-3.5 w-3.5 text-sky-500" />
+                              <ArrowDown className="h-3.5 w-3.5 text-[var(--text)]" />
                             )
                           ) : (
                             <ArrowUpDown className="h-3.5 w-3.5 opacity-50" />
@@ -101,19 +101,19 @@ export default function DataTable({
                 })}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-200/70 dark:divide-slate-800/70">
+            <tbody className="divide-y divide-[var(--border)]">
               {rows.map((row, index) => (
                 <motion.tr
                   key={row.id}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.2, delay: Math.min(index * 0.025, 0.25) }}
-                  className="transition-colors hover:bg-sky-500/[0.04] dark:hover:bg-sky-400/[0.05]"
+                  className="transition-colors hover:bg-[var(--surface-subtle)]"
                 >
                   {columns.map((col) => (
                     <td
                       key={col.key}
-                      className="whitespace-nowrap px-4 py-3.5 text-slate-700 dark:text-slate-200"
+                      className="whitespace-nowrap px-4 py-3.5 text-[var(--text)]"
                     >
                       {col.render ? col.render(row) : row[col.key]}
                     </td>

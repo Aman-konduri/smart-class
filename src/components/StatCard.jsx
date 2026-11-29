@@ -76,6 +76,7 @@ export default function StatCard({
   const reducedMotion = useReducedMotion();
   const cardRef = useRef(null);
   const [glare, setGlare] = useState({ x: 50, y: 50, active: false });
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
   const [isTouch, setIsTouch] = useState(false);
 
   useEffect(() => {
@@ -86,25 +87,36 @@ export default function StatCard({
     );
   }, []);
 
-  // Single Apple accent + Apple status colours
+  // Glacial frosted slate + crisp status tones
   const iconToneMap = {
-    blue: 'text-[var(--accent)] bg-[var(--accent-soft)]',
-    sky: 'text-[var(--accent)] bg-[var(--accent-soft)]',
-    teal: 'text-[var(--accent)] bg-[var(--accent-soft)]',
-    emerald: 'text-[#30d158] bg-[#30d158]/12',
-    amber: 'text-[#ff9f0a] bg-[#ff9f0a]/12',
-    rose: 'text-[#ff453a] bg-[#ff453a]/12',
+    blue: 'text-[var(--text)] bg-[var(--accent-soft)] border border-[var(--border)]',
+    sky: 'text-[var(--text)] bg-[var(--accent-soft)] border border-[var(--border)]',
+    teal: 'text-[var(--text)] bg-[var(--accent-soft)] border border-[var(--border)]',
+    emerald: 'text-[var(--status-green)] bg-[var(--status-green)]/10 border border-[var(--status-green)]/25',
+    amber: 'text-[var(--status-amber)] bg-[var(--status-amber)]/10 border border-[var(--status-amber)]/25',
+    rose: 'text-[var(--status-red)] bg-[var(--status-red)]/10 border border-[var(--status-red)]/25',
   };
 
   const handleMouseMove = (e) => {
-    if (!enableTilt || reducedMotion || !cardRef.current) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (!enableTilt || reducedMotion || isTouch || !cardRef.current) return;
     const rect = cardRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
     setGlare({
-      x: Math.round(((e.clientX - rect.left) / rect.width) * 100),
-      y: Math.round(((e.clientY - rect.top) / rect.height) * 100),
+      x: Math.round(px * 100),
+      y: Math.round(py * 100),
       active: true,
     });
+    const maxTilt = MOTION_TUNING.CARD_MAX_TILT_DEG;
+    setTilt({
+      rx: (0.5 - py) * maxTilt,
+      ry: (px - 0.5) * maxTilt,
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setGlare((g) => ({ ...g, active: false }));
+    setTilt({ rx: 0, ry: 0 });
   };
 
   const radius = 24;
@@ -121,29 +133,43 @@ export default function StatCard({
     <motion.div
       ref={cardRef}
       onMouseMove={handleMouseMove}
-      onMouseLeave={() => setGlare((g) => ({ ...g, active: false }))}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      onMouseLeave={handleMouseLeave}
+      initial={{ opacity: 0, y: 20, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
       viewport={{ once: true, margin: '-24px' }}
-      whileHover={reducedMotion || isTouch ? undefined : { y: -4, scale: 1.01 }}
+      animate={
+        enableTilt && !isTouch && !reducedMotion
+          ? { rotateX: tilt.rx, rotateY: tilt.ry }
+          : undefined
+      }
+      whileHover={reducedMotion || isTouch ? undefined : { y: -3 }}
       transition={{ ...APPLE_SPRING, delay: Math.min(index * 0.04, 0.24) }}
+      style={enableTilt && !isTouch ? { transformPerspective: 800 } : undefined}
       className="glass-card relative overflow-hidden p-4 hover:shadow-apple-hover sm:p-6"
     >
-      {/* Subtle Apple-like specular sheen on Home cards (desktop hover only) */}
+      {/* Subtle architectural corner crosshair */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-2.5 top-2 select-none font-mono text-[10px] text-[var(--muted)]/40"
+      >
+        +
+      </span>
+
+      {/* Subtle frosted ice sheen on desktop hover */}
       {enableTilt && !isTouch && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
             opacity: glare.active ? 1 : 0,
-            background: `radial-gradient(240px circle at ${glare.x}% ${glare.y}%, rgba(41, 151, 255, 0.11), transparent 72%)`,
+            background: `radial-gradient(240px circle at ${glare.x}% ${glare.y}%, rgba(240, 244, 248, 0.11), transparent 72%)`,
           }}
         />
       )}
 
       <div className="relative z-10 flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs font-medium tracking-wide text-[var(--muted)]">
+          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
             {title}
           </p>
           <div className="mt-2.5 flex flex-wrap items-baseline gap-2.5">

@@ -20,16 +20,17 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useClassroom } from '../hooks/useClassroom';
-import { APPLE_SPRING } from '../utils/motionConfig';
+import { APPLE_SPRING, IGLOO_EASE } from '../utils/motionConfig';
 import Magnetic from './Magnetic';
+import TextScramble from './TextScramble';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Home', shortLabel: 'Home', icon: LayoutDashboard, end: true },
-  { to: '/attendance', label: 'Attendance', shortLabel: 'Attend', icon: Users },
-  { to: '/energy', label: 'Energy', shortLabel: 'Energy', icon: Zap },
-  { to: '/notices', label: 'Notices', shortLabel: 'Notices', icon: Megaphone },
-  { to: '/control', label: 'Control', shortLabel: 'Control', icon: Sliders },
-  { to: '/settings', label: 'Settings', shortLabel: 'Settings', icon: Settings },
+  { to: '/', code: '01', label: 'Home', shortLabel: 'Home', icon: LayoutDashboard, end: true },
+  { to: '/attendance', code: '02', label: 'Attendance', shortLabel: 'Attend', icon: Users },
+  { to: '/energy', code: '03', label: 'Energy', shortLabel: 'Energy', icon: Zap },
+  { to: '/notices', code: '04', label: 'Notices', shortLabel: 'Notices', icon: Megaphone },
+  { to: '/control', code: '05', label: 'Control', shortLabel: 'Control', icon: Sliders },
+  { to: '/settings', code: '06', label: 'Settings', shortLabel: 'Settings', icon: Settings },
 ];
 
 /**
@@ -86,18 +87,18 @@ export default function Layout() {
         />
       )}
 
-      {/* Calm Monochrome Apple Sidebar */}
+      {/* Glacial Frosted Sidebar */}
       <aside
         aria-label="Primary Sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[var(--border)] bg-[var(--card)] transition-all duration-300 lg:static ${
+        className={`fixed inset-y-0 left-0 z-50 flex flex-col border-r border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur-xl transition-all duration-300 ease-igloo lg:static ${
           collapsed ? 'lg:w-20' : 'lg:w-64'
         } ${mobileOpen ? 'w-64 translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         <div className="flex h-16 items-center justify-between border-b border-[var(--border)] px-4">
           <div className="flex items-center gap-3 overflow-hidden">
             <Magnetic strength={0.2}>
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-white">
-                <Cpu className="h-5 w-5" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border-hover)] bg-[var(--surface-subtle)] text-[var(--text)]">
+                <Cpu className="h-4 w-4" />
               </div>
             </Magnetic>
             {!collapsed && (
@@ -105,7 +106,7 @@ export default function Layout() {
                 <span className="font-display text-base font-semibold tracking-tight text-[var(--text)]">
                   AetherRoom
                 </span>
-                <span className="block text-[10px] font-medium uppercase tracking-widest text-[var(--muted)]">
+                <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--muted)]">
                   Teacher Portal
                 </span>
               </div>
@@ -123,19 +124,19 @@ export default function Layout() {
         </div>
 
         <nav className="flex-1 space-y-1 p-3" aria-label="Main navigation">
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
+          {NAV_ITEMS.map(({ to, code, label, icon: Icon, end }) => (
             <NavLink
               key={to}
               to={to}
               end={end}
               title={collapsed ? label : undefined}
-              className="group relative block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              className="group relative block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             >
               {({ isActive }) => (
                 <div
-                  className={`relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                  className={`relative flex items-center gap-3 rounded-lg px-3 py-2.5 font-mono text-xs uppercase tracking-[0.1em] transition-colors ${
                     isActive
-                      ? 'text-[var(--accent)]'
+                      ? 'text-[var(--text)]'
                       : 'text-[var(--muted)] hover:text-[var(--text)]'
                   }`}
                 >
@@ -143,20 +144,21 @@ export default function Layout() {
                     <motion.span
                       layoutId="sidebar-active-indicator"
                       transition={APPLE_SPRING}
-                      className="absolute inset-0 rounded-xl bg-[var(--accent-soft)]"
+                      className="absolute inset-0 rounded-lg border border-[var(--border-hover)] bg-[var(--accent-soft)]"
                     />
                   )}
 
                   <Magnetic strength={0.18} className="relative z-10 flex items-center">
                     <Icon
-                      className="h-[18px] w-[18px] shrink-0 transition-transform duration-200 group-hover:scale-105"
+                      className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-105"
                       aria-hidden="true"
                     />
                   </Magnetic>
 
                   {!collapsed && (
-                    <span className="relative z-10 transition-transform duration-200 group-hover:translate-x-0.5">
-                      {label}
+                    <span className="relative z-10 flex flex-1 items-center justify-between gap-2">
+                      <TextScramble text={label} trigger="hover" />
+                      <span className="text-[10px] opacity-45">{code}</span>
                     </span>
                   )}
                 </div>
@@ -326,10 +328,10 @@ export default function Layout() {
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
-              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
-              transition={APPLE_SPRING}
+              initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.45, ease: IGLOO_EASE }}
               className="mx-auto max-w-6xl"
             >
               {currentOutlet}

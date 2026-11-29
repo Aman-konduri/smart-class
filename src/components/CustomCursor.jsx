@@ -3,8 +3,8 @@ import { useReducedMotion } from 'framer-motion';
 import { MOTION_TUNING } from '../utils/motionConfig';
 
 /**
- * Refined Apple-Blue Custom Cursor (Dot + Trailing Ring)
- * Hidden automatically on touch devices and under prefers-reduced-motion.
+ * Igloo.inc-Inspired Precision Reticle Cursor (Dot + Outer Hairline Ring)
+ * Desktop-only; automatically hidden on touch devices and prefers-reduced-motion.
  */
 export default function CustomCursor() {
   const reducedMotion = useReducedMotion();
@@ -75,7 +75,7 @@ export default function CustomCursor() {
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[90] hidden lg:block">
       <div
         ref={dotRef}
-        className="fixed left-0 top-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-[var(--accent)]"
+        className="fixed left-0 top-0 -ml-[3px] -mt-[3px] h-1.5 w-1.5 rounded-full bg-[var(--text)]"
       />
 
       <div
@@ -83,12 +83,12 @@ export default function CustomCursor() {
         className="fixed left-0 top-0 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
       >
         <div
-          className={`flex items-center justify-center rounded-full border transition-all duration-200 ${
+          className={`flex items-center justify-center rounded-full border transition-all duration-200 ease-igloo ${
             hasLabel
-              ? 'h-14 w-14 border-[var(--accent)] bg-[var(--card)]/90 text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)] shadow-lg backdrop-blur-md'
+              ? 'h-14 w-14 border-[var(--text)]/60 bg-[var(--card-solid)]/85 font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--text)] backdrop-blur-md'
               : hovered
-              ? 'h-10 w-10 border-[var(--accent)] bg-[var(--accent-soft)]'
-              : 'h-7 w-7 border-[var(--accent)]/45 bg-transparent'
+              ? 'h-10 w-10 border-[var(--text)]/70 bg-[var(--accent-soft)]'
+              : 'h-7 w-7 border-[var(--muted)]/45 bg-transparent'
           }`}
         >
           {hasLabel && <span>{cursorLabel}</span>}

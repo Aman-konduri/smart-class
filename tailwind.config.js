@@ -5,35 +5,28 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: [
-          '"SF Pro Display"',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Inter',
-          'system-ui',
-          'sans-serif',
-        ],
-        sans: [
-          '"SF Pro Text"',
-          '"SF Pro Display"',
-          '-apple-system',
-          'BlinkMacSystemFont',
-          'Inter',
-          'system-ui',
-          'sans-serif',
-        ],
-        mono: ['"SF Mono"', '"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        display: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '"Space Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
-        /* Apple Design System semantic tokens backed by CSS variables */
+        /* Igloo.inc Glacial Brutalist-Minimalism Semantic Tokens */
         surface: {
           bg: 'var(--bg)',
+          elevated: 'var(--bg-elevated)',
           card: 'var(--card)',
           subtle: 'var(--surface-subtle)',
         },
         ink: {
           primary: 'var(--text)',
           muted: 'var(--muted)',
+        },
+        glacial: {
+          charcoal: '#0E1116',
+          slate: '#181D24',
+          frost: '#9BA8B4',
+          mist: '#B8C4CF',
+          ice: '#F0F4F8',
         },
         accent: {
           DEFAULT: 'var(--accent)',
@@ -44,18 +37,21 @@ export default {
           amber: 'var(--status-amber)',
           red: 'var(--status-red)',
         },
-        /* Legacy aliases remapped cleanly to Apple monochrome + single blue accent */
-        navy: { 950: '#000000', 900: '#1c1c1e', 800: '#2c2c2e', 700: '#3a3a3c' },
-        electric: { 400: '#2997ff', 500: '#0071e3', 600: '#0071e3' },
-        tealaccent: { 400: '#2997ff', 500: '#0071e3' },
+        /* Legacy aliases remapped cleanly to glacial charcoal + frosted slate */
+        navy: { 950: '#0E1116', 900: '#181D24', 800: '#232A35', 700: '#323C4B' },
+        electric: { 400: '#B8C4CF', 500: '#9BA8B4', 600: '#7D8E9E' },
+        tealaccent: { 400: '#C8D6E2', 500: '#9BA8B4' },
       },
       borderRadius: {
-        '3xl': '1.5rem', /* 24px Apple product card radius */
+        '3xl': '0.75rem', /* Crisp architectural brutalist-minimal corners */
+      },
+      transitionTimingFunction: {
+        igloo: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       boxShadow: {
-        apple: '0 4px 24px -2px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04)',
-        'apple-dark': '0 12px 40px -8px rgba(0, 0, 0, 0.65)',
-        'apple-hover': '0 16px 40px -10px rgba(0, 0, 0, 0.14)',
+        apple: '0 8px 32px -8px rgba(14, 17, 22, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.35)',
+        'apple-dark': '0 16px 48px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(240, 244, 248, 0.08)',
+        'apple-hover': '0 20px 56px -12px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(184, 196, 207, 0.28)',
       },
     },
   },

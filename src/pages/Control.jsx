@@ -4,6 +4,7 @@ import { Sparkles, Power, Lightbulb, Fan } from 'lucide-react';
 import { useClassroom } from '../hooks/useClassroom';
 import DeviceToggle from '../components/DeviceToggle';
 import Magnetic from '../components/Magnetic';
+import TextScramble from '../components/TextScramble';
 
 /**
  * Classroom Hardware Control Page — Calm Apple Aesthetics + Spring Switches
@@ -27,9 +28,10 @@ export default function Control() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="font-display text-3xl font-bold tracking-[-0.025em] text-[var(--text)]">
-          Hardware & Relay Control
+      <div className="border-b border-[var(--border)] pb-5">
+        <span className="hud-index block">05 // RELAY MATRIX</span>
+        <h1 className="mt-1 font-display text-3xl font-bold tracking-[-0.025em] text-[var(--text)]">
+          <TextScramble text="Hardware & Relay Control" trigger="mount" />
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
           Direct control over {currentRoom.name} lighting zones and ceiling fan speeds

@@ -1,47 +1,58 @@
 /**
- * Central Motion & Apple Design Tuning Config
- * -------------------------------------------
- * Uses Apple-style fluid springs (stiffness ~120, damping ~20) and a single blue accent.
+ * Central Motion & Igloo.inc Glacial Aesthetic Tuning Config
+ * ----------------------------------------------------------
+ * Crisp tactile easing: cubic-bezier(0.16, 1, 0.3, 1)
+ * Cool atmospheric palette: #0E1116, #181D24, #9BA8B4, #B8C4CF, #F0F4F8
  */
+export const IGLOO_EASE = [0.16, 1, 0.3, 1];
+
 export const APPLE_SPRING = {
-  type: 'spring',
-  stiffness: 120,
-  damping: 20,
-  mass: 0.85,
+  duration: 0.6,
+  ease: IGLOO_EASE,
+};
+
+export const DEPTH_REVEAL = {
+  initial: { opacity: 0, y: 20, scale: 0.96 },
+  whileInView: { opacity: 1, y: 0, scale: 1 },
+  viewport: { once: true, margin: '-32px' },
+  transition: { duration: 0.65, ease: IGLOO_EASE },
 };
 
 export const MOTION_TUNING = {
-  // 1. Single Apple Accent + Status Colours
+  // 1. Igloo.inc Glacial Palette + Crisp Status Accents
   COLORS: {
-    primaryBlue: '#0071e3',
-    darkAccentBlue: '#2997ff',
-    warmBulb: '#ff9f0a',
-    thermoCoral: '#ff453a',
-    statusGreen: '#30d158',
+    primaryBlue: '#9BA8B4',
+    darkAccentBlue: '#B8C4CF',
+    iceWhite: '#F0F4F8',
+    charcoal: '#0E1116',
+    glacialSlate: '#181D24',
+    warmBulb: '#E6B87A',
+    thermoCoral: '#E07A7A',
+    statusGreen: '#6FD4A8',
   },
 
-  // 2. Preloader Timing
-  PRELOADER_DURATION_MS: 1200,
+  // 2. Fast Minimal Preloader (< 1.5s)
+  PRELOADER_DURATION_MS: 1150,
 
-  // 3. Smooth Scroll (Lenis)
-  LENIS_LERP: 0.09,
+  // 3. Smooth Momentum Scroll (Lenis)
+  LENIS_LERP: 0.085,
 
-  // 4. Custom Cursor & Magnetic Pull
-  CURSOR_RING_LERP: 0.18,
-  MAGNETIC_RADIUS_PX: 60,
-  MAGNETIC_STRENGTH: 0.24,
+  // 4. Precision Reticle Cursor & Magnetic Pull
+  CURSOR_RING_LERP: 0.2,
+  MAGNETIC_RADIUS_PX: 64,
+  MAGNETIC_STRENGTH: 0.22,
 
-  // 5. StatCard Subtle Hover Lift & Count-Up
-  CARD_MAX_TILT_DEG: 5,
-  COUNT_UP_DURATION_MS: 850,
+  // 5. Tactile Card Tilt & Count-Up
+  CARD_MAX_TILT_DEG: 4.5,
+  COUNT_UP_DURATION_MS: 750,
 
-  // 6. WebGL 3D Scene & Physics (Login + Home Hero Only)
+  // 6. WebGL 3D Crystalline Scene & Ambient Background
   MAX_DPR: 2,
-  PARTICLE_COUNT_DESKTOP: 180,
-  PARTICLE_COUNT_MOBILE: 60,
+  PARTICLE_COUNT_DESKTOP: 160,
+  PARTICLE_COUNT_MOBILE: 40,
   PHYSICS_REPULSION_FORCE: 7.0,
   PHYSICS_SPRING_RETURN: 3.0,
-  BLOOM_HALO_OPACITY: 0.18,
+  BLOOM_HALO_OPACITY: 0.16,
 };
 
 export const scrollTelemetry = {

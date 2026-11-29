@@ -241,8 +241,8 @@ function PhysicsClassroomObjects({ lowPower }) {
               <mesh position={[0.46, 0, 0]} rotation={[0.2, 0, 0]}>
                 <boxGeometry args={[0.56, 0.032, 0.17]} />
                 <meshStandardMaterial
-                  color="#7FA391"
-                  emissive="#4F6F60"
+                  color="#3B82F6"
+                  emissive="#2563EB"
                   emissiveIntensity={0.25}
                   metalness={0.55}
                   roughness={0.25}
@@ -295,17 +295,17 @@ function PhysicsClassroomObjects({ lowPower }) {
         <mesh>
           <sphereGeometry args={[0.32, seg, seg]} />
           <meshStandardMaterial
-            color="#E8E6E1"
-            emissive="#7FA391"
-            emissiveIntensity={0.3}
-            roughness={0.22}
-            metalness={0.35}
+            color="#E2E8F0"
+            emissive="#3B82F6"
+            emissiveIntensity={0.35}
+            roughness={0.18}
+            metalness={0.4}
           />
         </mesh>
         <mesh scale={1.5}>
           <sphereGeometry args={[0.32, 16, 16]} />
           <meshBasicMaterial
-            color="#7FA391"
+            color="#3B82F6"
             transparent
             opacity={MOTION_TUNING.BLOOM_HALO_OPACITY}
             blending={THREE.AdditiveBlending}
@@ -315,7 +315,7 @@ function PhysicsClassroomObjects({ lowPower }) {
         </mesh>
         <mesh rotation={[Math.PI / 3, 0.3, 0]}>
           <torusGeometry args={[0.52, 0.02, 12, 48]} />
-          <meshBasicMaterial color="#7FA391" transparent opacity={0.85} />
+          <meshBasicMaterial color="#60A5FA" transparent opacity={0.85} />
         </mesh>
       </group>
     </group>

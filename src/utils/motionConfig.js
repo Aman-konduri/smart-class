@@ -19,16 +19,16 @@ export const DEPTH_REVEAL = {
 };
 
 export const MOTION_TUNING = {
-  // 1. Low-Strain Muted Sage + Warm Charcoal/Slate Palette
+  // 1. Rich Obsidian Slate + Sapphire Blue + Emerald Palette
   COLORS: {
-    primaryBlue: '#4F6F60',
-    darkAccentBlue: '#7FA391',
-    iceWhite: '#E8E6E1',
-    charcoal: '#12151A',
-    glacialSlate: '#1C2128',
-    warmBulb: '#D9A760',
-    thermoCoral: '#D67878',
-    statusGreen: '#6AB390',
+    primaryBlue: '#2563EB',
+    darkAccentBlue: '#3B82F6',
+    iceWhite: '#F8FAFC',
+    charcoal: '#0B0F17',
+    glacialSlate: '#141B28',
+    warmBulb: '#F59E0B',
+    thermoCoral: '#EF4444',
+    statusGreen: '#10B981',
   },
 
   // 2. Fast Minimal Preloader (< 1.5s)

@@ -59,33 +59,33 @@ export default function Preloader({ onFinish }) {
           }}
           aria-live="polite"
           aria-label={`Loading Smart Classroom Portal ${count}%`}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#12151A] text-[#E8E6E1]"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0B0F17] text-[#F8FAFC]"
         >
           <div className="igloo-grid-bg pointer-events-none absolute inset-0 opacity-60" />
           <div className="igloo-fog pointer-events-none absolute inset-0" />
 
           {/* Corner HUD Crosshairs (respecting iOS notch & home-bar safe areas) */}
-          <span aria-hidden="true" className="pointer-events-none absolute left-4 top-[max(1rem,env(safe-area-inset-top))] font-mono text-xs text-[#8E97A2]/60 sm:left-6 sm:top-6">+</span>
-          <span aria-hidden="true" className="pointer-events-none absolute right-4 top-[max(1rem,env(safe-area-inset-top))] font-mono text-xs text-[#8E97A2]/60 sm:right-6 sm:top-6">+</span>
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 font-mono text-xs text-[#8E97A2]/60 sm:bottom-6 sm:left-6">+</span>
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 font-mono text-xs text-[#8E97A2]/60 sm:bottom-6 sm:right-6">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute left-4 top-[max(1rem,env(safe-area-inset-top))] font-mono text-xs text-[#94A3B8]/60 sm:left-6 sm:top-6">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute right-4 top-[max(1rem,env(safe-area-inset-top))] font-mono text-xs text-[#94A3B8]/60 sm:right-6 sm:top-6">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 font-mono text-xs text-[#94A3B8]/60 sm:bottom-6 sm:left-6">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 font-mono text-xs text-[#94A3B8]/60 sm:bottom-6 sm:right-6">+</span>
 
-          <div className="relative z-10 flex w-[min(16rem,calc(100vw-2rem))] flex-col items-center border border-[#E8E6E1]/15 bg-[#1C2128]/80 px-6 py-6 backdrop-blur-md sm:w-64 sm:px-8 sm:py-7">
-            <div className="flex h-12 w-12 items-center justify-center border border-[#7FA391]/35 bg-[#12151A] text-[#7FA391]">
+          <div className="relative z-10 flex w-[min(16rem,calc(100vw-2rem))] flex-col items-center border border-[#3B82F6]/30 bg-[#141B28]/85 px-6 py-6 backdrop-blur-md sm:w-64 sm:px-8 sm:py-7">
+            <div className="flex h-12 w-12 items-center justify-center border border-[#3B82F6]/45 bg-[#0B0F17] text-[#60A5FA]">
               <Cpu className="h-5 w-5" />
             </div>
 
-            <p className="mt-4 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#8E97A2]">
+            <p className="mt-4 font-mono text-[11px] font-medium uppercase tracking-[0.26em] text-[#94A3B8]">
               00 // AetherRoom
             </p>
 
-            <span className="mt-3 font-mono text-4xl font-semibold tracking-tight text-[#E8E6E1] tabular-nums">
+            <span className="mt-3 font-mono text-4xl font-semibold tracking-tight text-[#F8FAFC] tabular-nums">
               {padded}%
             </span>
 
-            <div className="mt-4 h-[1px] w-full overflow-hidden bg-[#E8E6E1]/15">
+            <div className="mt-4 h-[2px] w-full overflow-hidden bg-[#94A3B8]/20">
               <div
-                className="h-full bg-[#7FA391] transition-all duration-75"
+                className="h-full bg-[#3B82F6] transition-all duration-75"
                 style={{ width: `${count}%` }}
               />
             </div>

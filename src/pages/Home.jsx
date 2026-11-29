@@ -74,9 +74,9 @@ export default function Home() {
   const absentPct = Math.max(0, 100 - presentPct - latePct);
 
   const aqiMeta = getAqiMeta(currentRoom.aqi);
-  const accentColor = theme === 'dark' ? '#7FA391' : '#4F6F60';
-  const axisColor = theme === 'dark' ? '#8E97A2' : '#59636E';
-  const gridColor = theme === 'dark' ? 'rgba(232,230,225,0.08)' : 'rgba(31,35,40,0.08)';
+  const accentColor = theme === 'dark' ? '#3B82F6' : '#2563EB';
+  const axisColor = theme === 'dark' ? '#94A3B8' : '#475569';
+  const gridColor = theme === 'dark' ? 'rgba(148,163,184,0.10)' : 'rgba(15,23,42,0.08)';
 
   return (
     <div className="space-y-10 md:space-y-16">
@@ -127,23 +127,23 @@ export default function Home() {
           className="relative mx-auto mt-10 max-w-5xl"
         >
           <HudFrame indexLabel="01 // HARDWARE STAGE" metaRight="LIVE 3D" animateReveal={false}>
-            <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-b from-[#1C2128]/95 via-[#171B22] to-[#12151A] p-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] sm:p-5">
-              {/* Soft sage radial mist behind centered hardware */}
+            <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-b from-[#141B28] via-[#0F1521] to-[#0B0F17] p-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)] sm:p-5">
+              {/* Soft sapphire radial spotlight behind centered hardware */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(127,163,145,0.14),transparent_65%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(59,130,246,0.18),transparent_65%)]"
               />
 
               {/* Segmented Mode Switcher: Interactive 3D vs Studio Visual */}
               <div className="relative z-20 mb-3 flex justify-center">
-                <div className="inline-flex rounded-lg border border-[#E8E6E1]/15 bg-[#12151A]/80 p-1 backdrop-blur-md">
+                <div className="inline-flex rounded-lg border border-[#94A3B8]/20 bg-[#0B0F17]/85 p-1 backdrop-blur-md">
                   <button
                     type="button"
                     onClick={() => setHeroMode('3d')}
                     className={`min-h-[44px] rounded-md px-4 py-1 font-mono text-[11px] uppercase tracking-[0.1em] transition md:min-h-0 md:px-3.5 ${
                       heroMode === '3d'
-                        ? 'bg-[#7FA391] text-[#12151A] font-semibold'
-                        : 'text-[#8E97A2] hover:text-[#E8E6E1]'
+                        ? 'bg-[#3B82F6] text-white font-semibold shadow-sm'
+                        : 'text-[#94A3B8] hover:text-white'
                     }`}
                   >
                     Interactive 3D
@@ -153,8 +153,8 @@ export default function Home() {
                     onClick={() => setHeroMode('studio')}
                     className={`min-h-[44px] rounded-md px-4 py-1 font-mono text-[11px] uppercase tracking-[0.1em] transition md:min-h-0 md:px-3.5 ${
                       heroMode === 'studio'
-                        ? 'bg-[#7FA391] text-[#12151A] font-semibold'
-                        : 'text-[#8E97A2] hover:text-[#E8E6E1]'
+                        ? 'bg-[#3B82F6] text-white font-semibold shadow-sm'
+                        : 'text-[#94A3B8] hover:text-white'
                     }`}
                   >
                     Studio Visual
@@ -375,7 +375,7 @@ export default function Home() {
                     type="monotone"
                     dataKey="kwh"
                     name="Energy (kWh)"
-                    stroke={theme === 'dark' ? '#6AB390' : '#3D8B68'}
+                    stroke={theme === 'dark' ? '#10B981' : '#059669'}
                     strokeWidth={2.5}
                     fill="url(#kwhFill)"
                   />

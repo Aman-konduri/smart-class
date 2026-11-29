@@ -69,10 +69,10 @@ export default function AppleImage({
         }`}
       />
 
-      {/* Subtle warm/charcoal tonal overlay for cohesive palette blending */}
+      {/* Light bottom vignette for crisp framing without washing out photos */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12151A]/30 via-transparent to-[#F8F7F4]/10 dark:from-[#12151A]/45 dark:to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0F17]/20 via-transparent to-transparent"
       />
     </motion.div>
   );

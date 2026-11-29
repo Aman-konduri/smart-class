@@ -56,44 +56,44 @@ export default function Login() {
   };
 
   return (
-    <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[#12151A]/90 px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] text-[#E8E6E1] sm:py-12">
-      {/* Subtle low-strain sage fog halo */}
+    <div className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-[#0B0F17]/95 px-4 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(2rem,env(safe-area-inset-top))] text-[#F8FAFC] sm:py-12">
+      {/* Crisp sapphire radial glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_45%,rgba(127,163,145,0.12),transparent_62%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_45%,rgba(59,130,246,0.18),transparent_60%)]"
       />
 
       <div className="relative z-10 grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-        {/* Left Hero Column with Technical Grotesque Typography + Calm 3D Stage */}
+        {/* Left Hero Column with Technical Grotesque Typography + Rich 3D Stage */}
         <motion.div
           initial={{ opacity: 0, y: 20, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={APPLE_SPRING}
           className="lg:col-span-7"
         >
-          <div className="inline-flex items-center gap-2 rounded-lg border border-[#E8E6E1]/15 bg-[#1C2128]/80 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#8E97A2] backdrop-blur-md">
-            <ShieldCheck className="h-4 w-4 text-[#7FA391]" />
+          <div className="inline-flex items-center gap-2 rounded-lg border border-[#3B82F6]/30 bg-[#141B28]/85 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#94A3B8] backdrop-blur-md">
+            <ShieldCheck className="h-4 w-4 text-[#60A5FA]" />
             Faculty-Only Smart Campus Portal
           </div>
 
-          <h1 className="hero-headline mt-6 font-display text-[#E8E6E1]">
+          <h1 className="hero-headline mt-6 font-display text-[#F8FAFC]">
             <TextScramble text="Classroom." trigger="mount" />{' '}
-            <span className="bg-gradient-to-b from-[#E8E6E1] to-[#7FA391] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-b from-[#FFFFFF] to-[#60A5FA] bg-clip-text text-transparent">
               <TextScramble text="Reimagined." trigger="mount" durationMs={460} />
             </span>
           </h1>
 
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#8E97A2]">
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-[#94A3B8]">
             Real-time occupancy sensing, effortless climate and lighting control,
             and instant RFID attendance—crafted exclusively for teaching faculty.
           </p>
 
-          {/* Floating 3D Hardware Stage with Muted Slate Framing */}
+          {/* Floating 3D Hardware Stage */}
           <HudFrame indexLabel="01 // SPATIAL HARDWARE" metaRight="INTERACTIVE 3D" animateReveal={false} className="mt-8">
-            <div className="rounded-xl border border-[#E8E6E1]/12 bg-gradient-to-b from-[#1C2128]/90 to-[#12151A]/95 p-2 shadow-[0_32px_80px_rgba(0,0,0,0.65)] backdrop-blur-md">
+            <div className="rounded-xl border border-[#3B82F6]/20 bg-gradient-to-b from-[#141B28]/95 to-[#0B0F17] p-2 shadow-[0_32px_80px_rgba(0,0,0,0.7)] backdrop-blur-md">
               <Suspense
                 fallback={
-                  <div className="flex h-52 w-full animate-pulse items-center justify-center rounded-lg bg-[#1C2128] font-mono text-xs text-[#8E97A2] sm:h-72">
+                  <div className="flex h-52 w-full animate-pulse items-center justify-center rounded-lg bg-[#141B28] font-mono text-xs text-[#94A3B8] sm:h-72">
                     Preparing 3D Classroom Hardware...
                   </div>
                 }
@@ -104,7 +104,7 @@ export default function Login() {
           </HudFrame>
         </motion.div>
 
-        {/* Right Calm Muted Slate Sign-In Card */}
+        {/* Right Elevated Navy-Slate Sign-In Card */}
         <motion.div
           initial={{ opacity: 0, y: 24, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -112,16 +112,16 @@ export default function Login() {
           className="lg:col-span-5"
         >
           <HudFrame indexLabel="02 // ACCESS GATE" metaRight="AUTH" animateReveal={false}>
-            <div className="rounded-xl border border-[#E8E6E1]/14 bg-[#1C2128]/88 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
+            <div className="rounded-xl border border-[#94A3B8]/20 bg-[#141B28]/92 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
               <div className="flex items-center gap-3.5">
-                <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#7FA391]/35 bg-[#12151A] text-[#7FA391]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg border border-[#3B82F6]/40 bg-[#3B82F6]/15 text-[#60A5FA]">
                   <Cpu className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="font-display text-xl font-semibold tracking-tight text-[#E8E6E1]">
+                  <h2 className="font-display text-xl font-semibold tracking-tight text-[#F8FAFC]">
                     Teacher Portal
                   </h2>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#8E97A2]">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#94A3B8]">
                     Authorized Faculty Sign-In Only
                 </p>
               </div>
@@ -155,7 +155,7 @@ export default function Login() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="prof.sharma@college.edu"
-                    className="w-full rounded-lg border border-[#E8E6E1]/12 bg-[#12151A]/85 py-2.5 pl-10 pr-4 text-sm text-[#E8E6E1] placeholder-[#8E97A2] outline-none transition focus:border-[#7FA391] focus:ring-2 focus:ring-[#7FA391]/25"
+                    className="w-full rounded-lg border border-[#94A3B8]/20 bg-[#0B0F17]/90 py-2.5 pl-10 pr-4 text-sm text-[#F8FAFC] placeholder-[#64748B] outline-none transition focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/30"
                   />
                 </div>
               </div>
@@ -163,12 +163,12 @@ export default function Login() {
               <div>
                 <label
                   htmlFor="teacher-password"
-                  className="mb-1.5 block text-xs font-medium text-[#8E97A2]"
+                  className="mb-1.5 block text-xs font-medium text-[#94A3B8]"
                 >
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#8E97A2]" />
+                  <Lock className="pointer-events-none absolute left-3.5 top-3 h-4 w-4 text-[#64748B]" />
                   <input
                     id="teacher-password"
                     type="password"
@@ -177,7 +177,7 @@ export default function Login() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full rounded-lg border border-[#E8E6E1]/12 bg-[#12151A]/85 py-2.5 pl-10 pr-4 text-sm text-[#E8E6E1] placeholder-[#8E97A2] outline-none transition focus:border-[#7FA391] focus:ring-2 focus:ring-[#7FA391]/25"
+                    className="w-full rounded-lg border border-[#94A3B8]/20 bg-[#0B0F17]/90 py-2.5 pl-10 pr-4 text-sm text-[#F8FAFC] placeholder-[#64748B] outline-none transition focus:border-[#3B82F6] focus:ring-2 focus:ring-[#3B82F6]/30"
                   />
                 </div>
               </div>
@@ -186,31 +186,31 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="min-h-[44px] w-full rounded-lg bg-[#7FA391] py-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#12151A] transition hover:bg-[#93B5A4] active:scale-[0.97] disabled:opacity-50"
+                  className="min-h-[44px] w-full rounded-lg bg-[#3B82F6] py-3 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white shadow-[0_6px_24px_-4px_rgba(59,130,246,0.5)] transition hover:bg-[#60A5FA] active:scale-[0.97] disabled:opacity-50"
                 >
                   {submitting ? 'Verifying Faculty Credentials...' : 'Sign In'}
                 </button>
               </Magnetic>
             </form>
 
-            <div className="mt-7 rounded-lg border border-[#E8E6E1]/12 bg-[#12151A]/75 p-4">
+            <div className="mt-7 rounded-lg border border-[#94A3B8]/18 bg-[#0B0F17]/80 p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#7FA391]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#60A5FA]">
                   <Sparkles className="h-3.5 w-3.5" />
                   Demo Faculty Account
                 </span>
                 <button
                   type="button"
                   onClick={fillDemoCredentials}
-                  className="min-h-[44px] px-2 text-xs font-medium text-[#7FA391] hover:underline sm:min-h-0 sm:px-0"
+                  className="min-h-[44px] px-2 text-xs font-medium text-[#60A5FA] hover:underline sm:min-h-0 sm:px-0"
                 >
                   Auto-fill
                 </button>
               </div>
-              <p className="mt-2 font-mono text-xs text-[#E8E6E1]">
+              <p className="mt-2 font-mono text-xs text-[#F8FAFC]">
                 {DEMO_TEACHER.email}
               </p>
-              <p className="font-mono text-xs text-[#8E97A2]">
+              <p className="font-mono text-xs text-[#94A3B8]">
                 Password: {DEMO_TEACHER.password}
               </p>
             </div>

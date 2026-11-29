@@ -36,10 +36,10 @@ export default function Energy() {
 
   // TODO: Fetch from GET /api/v1/energy?range=${period}
   const activeData = ENERGY_DATASETS[period];
-  const axisColor = theme === 'dark' ? '#8E97A2' : '#59636E';
-  const gridColor = theme === 'dark' ? 'rgba(232,230,225,0.08)' : 'rgba(31,35,40,0.08)';
-  const sageColor = theme === 'dark' ? '#7FA391' : '#4F6F60';
-  const slateColor = theme === 'dark' ? '#8E97A2' : '#59636E';
+  const axisColor = theme === 'dark' ? '#94A3B8' : '#475569';
+  const gridColor = theme === 'dark' ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
+  const sageColor = theme === 'dark' ? '#3B82F6' : '#2563EB';
+  const slateColor = theme === 'dark' ? '#10B981' : '#059669';
 
   return (
     <div className="space-y-6">

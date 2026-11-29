@@ -208,7 +208,7 @@ export default function Layout() {
                 id="classroom-select"
                 value={selectedRoomId}
                 onChange={(e) => selectClassroom(e.target.value)}
-                className="min-h-[44px] max-w-[175px] truncate rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-base font-medium text-[var(--text)] outline-none focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent-soft)] md:min-h-0 md:max-w-none md:px-4 md:text-sm"
+                className="min-h-[44px] max-w-[155px] truncate rounded-lg border border-[var(--border)] bg-[var(--card-solid)] px-3 py-1.5 text-base font-medium text-[var(--text)] outline-none focus:border-[var(--border-hover)] focus:ring-2 focus:ring-[var(--accent-soft)] sm:max-w-none md:min-h-0 md:rounded-full md:px-4 md:text-sm"
               >
                 {classrooms.map((room) => (
                   <option key={room.id} value={room.id}>
@@ -339,7 +339,7 @@ export default function Layout() {
           </AnimatePresence>
         </main>
 
-        {/* Mobile Bottom Tab Bar (<= 767px) with iPhone Notch/Home-Bar Safe Area */}
+        {/* Mobile Bottom Tab Bar (<= 767px) — Igloo Glacial HUD with iPhone Notch/Home-Bar Safe Area */}
         <nav
           aria-label="Mobile bottom navigation"
           className="apple-frosted-nav fixed inset-x-0 bottom-0 z-40 border-b-0 border-t border-[var(--border)] pb-[env(safe-area-inset-bottom)] md:hidden"
@@ -351,15 +351,25 @@ export default function Layout() {
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  `flex min-h-[48px] min-w-[44px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[10px] font-medium transition-colors ${
+                  `relative flex min-h-[50px] min-w-[44px] flex-col items-center justify-center gap-1 rounded-lg px-1 py-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.06em] transition-colors ${
                     isActive
-                      ? 'text-[var(--accent)]'
+                      ? 'bg-[var(--accent-soft)] text-[var(--text)]'
                       : 'text-[var(--muted)] hover:text-[var(--text)]'
                   }`
                 }
               >
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="truncate">{shortLabel}</span>
+                {({ isActive }) => (
+                  <>
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-2.5 top-0 h-[2px] bg-[var(--text)]"
+                      />
+                    )}
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    <span className="truncate">{shortLabel}</span>
+                  </>
+                )}
               </NavLink>
             ))}
           </div>

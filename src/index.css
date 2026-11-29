@@ -225,10 +225,28 @@
     font-size: 16px;
   }
 
-  /* Degrade heavy backdrop blur on mobile GPUs for smooth 60fps */
+  /* Degrade heavy backdrop blur & SVG film grain on mobile GPUs for smooth 60fps */
   .glass-card {
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
+  }
+
+  .apple-frosted-nav {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .igloo-grain {
+    display: none;
+  }
+
+  .igloo-grid-bg {
+    background-size: 40px 40px;
+  }
+
+  .hud-index {
+    font-size: 10px;
+    letter-spacing: 0.1em;
   }
 
   .hero-headline {
@@ -284,5 +302,12 @@
 @media (max-width: 480px) {
   .glass-card {
     border-radius: 0.75rem;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding-left: 0.875rem;
+    padding-right: 0.875rem;
+    letter-spacing: 0.05em;
   }
 }

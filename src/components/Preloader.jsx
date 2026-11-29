@@ -64,13 +64,13 @@ export default function Preloader({ onFinish }) {
           <div className="igloo-grid-bg pointer-events-none absolute inset-0 opacity-60" />
           <div className="igloo-fog pointer-events-none absolute inset-0" />
 
-          {/* Corner HUD Crosshairs */}
-          <span aria-hidden="true" className="pointer-events-none absolute left-6 top-6 font-mono text-xs text-[#9BA8B4]/60">+</span>
-          <span aria-hidden="true" className="pointer-events-none absolute right-6 top-6 font-mono text-xs text-[#9BA8B4]/60">+</span>
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-6 left-6 font-mono text-xs text-[#9BA8B4]/60">+</span>
-          <span aria-hidden="true" className="pointer-events-none absolute bottom-6 right-6 font-mono text-xs text-[#9BA8B4]/60">+</span>
+          {/* Corner HUD Crosshairs (respecting iOS notch & home-bar safe areas) */}
+          <span aria-hidden="true" className="pointer-events-none absolute left-4 top-[max(1rem,env(safe-area-inset-top))] font-mono text-xs text-[#9BA8B4]/60 sm:left-6 sm:top-6">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute right-4 top-[max(1rem,env(safe-area-inset-top))] font-mono text-xs text-[#9BA8B4]/60 sm:right-6 sm:top-6">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 font-mono text-xs text-[#9BA8B4]/60 sm:bottom-6 sm:left-6">+</span>
+          <span aria-hidden="true" className="pointer-events-none absolute bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 font-mono text-xs text-[#9BA8B4]/60 sm:bottom-6 sm:right-6">+</span>
 
-          <div className="relative z-10 flex w-64 flex-col items-center border border-[#B8C4CF]/15 bg-[#181D24]/70 px-8 py-7 backdrop-blur-md">
+          <div className="relative z-10 flex w-[min(16rem,calc(100vw-2rem))] flex-col items-center border border-[#B8C4CF]/15 bg-[#181D24]/70 px-6 py-6 backdrop-blur-md sm:w-64 sm:px-8 sm:py-7">
             <div className="flex h-12 w-12 items-center justify-center border border-[#B8C4CF]/25 bg-[#0E1116] text-[#F0F4F8]">
               <Cpu className="h-5 w-5" />
             </div>

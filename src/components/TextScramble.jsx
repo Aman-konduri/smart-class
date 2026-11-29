@@ -23,7 +23,11 @@ export default function TextScramble({
   }, [source]);
 
   const runScramble = useCallback(() => {
-    if (reducedMotion || !source) {
+    const isMobileOrTouch =
+      window.innerWidth < 768 ||
+      window.matchMedia('(pointer: coarse)').matches ||
+      navigator.maxTouchPoints > 0;
+    if (reducedMotion || isMobileOrTouch || !source) {
       setDisplay(source);
       return;
     }

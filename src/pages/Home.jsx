@@ -88,7 +88,7 @@ export default function Home() {
           transition={APPLE_SPRING}
           className="mx-auto max-w-4xl"
         >
-          <p className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted)] backdrop-blur-md">
+          <p className="inline-flex flex-wrap items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-center font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted)] backdrop-blur-md sm:px-3.5 sm:text-[11px] sm:tracking-[0.12em]">
             <span className="h-2 w-2 rounded-full bg-[var(--status-green)]" />
             Live Telemetry • {currentRoom.id} • Eco Auto-Mode {autoMode ? 'On' : 'Manual'}
           </p>
@@ -165,12 +165,12 @@ export default function Home() {
             {heroMode === '3d' ? (
               <Suspense
                 fallback={
-                  <div className="flex h-72 w-full animate-pulse items-center justify-center rounded-2xl bg-[#1c1c1e] text-xs text-[#a1a1a6] sm:h-80">
+                  <div className="flex h-56 w-full animate-pulse items-center justify-center rounded-2xl bg-[#1c1c1e] text-xs text-[#a1a1a6] sm:h-80">
                     Loading Interactive Smart Classroom Hardware...
                   </div>
                 }
               >
-                <Scene3D className="h-72 w-full sm:h-80" />
+                <Scene3D className="h-56 w-full sm:h-80" />
               </Suspense>
             ) : (
               <AppleImage

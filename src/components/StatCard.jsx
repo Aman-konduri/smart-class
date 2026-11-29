@@ -167,18 +167,18 @@ export default function StatCard({
         />
       )}
 
-      <div className="relative z-10 flex items-start justify-between gap-3">
-        <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--muted)]">
+      <div className="relative z-10 flex items-start justify-between gap-2 sm:gap-3">
+        <div className="min-w-0">
+          <p className="font-mono text-[10px] font-medium uppercase leading-snug tracking-[0.08em] text-[var(--muted)] sm:text-[11px] sm:tracking-[0.12em]">
             {title}
           </p>
-          <div className="mt-2.5 flex flex-wrap items-baseline gap-2.5">
-            <span className="font-display text-3xl font-semibold tracking-[-0.025em] text-[var(--text)] sm:text-4xl tabular-nums">
+          <div className="mt-2 flex flex-wrap items-baseline gap-1.5 sm:mt-2.5 sm:gap-2.5">
+            <span className="font-display text-2xl font-semibold tracking-[-0.025em] text-[var(--text)] sm:text-4xl tabular-nums">
               <AnimatedMetricValue value={value} reducedMotion={Boolean(reducedMotion)} />
             </span>
             {badge && (
               <span
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badge.className}`}
+                className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold sm:gap-1.5 sm:px-2.5 sm:text-[11px] ${badge.className}`}
               >
                 {badge.dotClass && (
                   <span className={`h-1.5 w-1.5 rounded-full ${badge.dotClass}`} />
@@ -190,8 +190,8 @@ export default function StatCard({
         </div>
 
         {typeof ringPercent === 'number' ? (
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center">
-            <svg className="h-14 w-14 -rotate-90" viewBox="0 0 56 56" aria-hidden="true">
+          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center sm:h-14 sm:w-14">
+            <svg className="h-11 w-11 -rotate-90 sm:h-14 sm:w-14" viewBox="0 0 56 56" aria-hidden="true">
               <circle
                 cx="28"
                 cy="28"

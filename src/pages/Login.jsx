@@ -93,12 +93,12 @@ export default function Login() {
             <div className="rounded-xl border border-[#B8C4CF]/15 bg-gradient-to-b from-[#181D24]/85 to-[#0E1116]/90 p-2 shadow-[0_32px_80px_rgba(0,0,0,0.75)] backdrop-blur-md">
               <Suspense
                 fallback={
-                  <div className="flex h-64 w-full animate-pulse items-center justify-center rounded-lg bg-[#181D24] font-mono text-xs text-[#9BA8B4] sm:h-72">
+                  <div className="flex h-52 w-full animate-pulse items-center justify-center rounded-lg bg-[#181D24] font-mono text-xs text-[#9BA8B4] sm:h-72">
                     Preparing 3D Classroom Hardware...
                   </div>
                 }
               >
-                <Scene3D className="h-64 w-full sm:h-72" />
+                <Scene3D className="h-52 w-full sm:h-72" />
               </Suspense>
             </div>
           </HudFrame>

@@ -82,21 +82,21 @@ function GlacialCrystals() {
 
   return (
     <>
-      <ambientLight intensity={0.45} color="#B8C4CF" />
-      <directionalLight position={[6, 8, 5]} intensity={1.1} color="#F0F4F8" />
-      <pointLight position={[-6, -4, 2]} intensity={0.65} color="#9BA8B4" />
+      <ambientLight intensity={0.45} color="#8E97A2" />
+      <directionalLight position={[6, 8, 5]} intensity={1.0} color="#E8E6E1" />
+      <pointLight position={[-6, -4, 2]} intensity={0.6} color="#7FA391" />
 
       <group ref={groupRef}>
         {shards.map((s, i) => (
           <mesh key={i} position={s.pos} rotation={s.rot} scale={s.scale}>
             <octahedronGeometry args={[0.9, 0]} />
             <meshPhysicalMaterial
-              color="#9BA8B4"
-              roughness={0.28}
-              metalness={0.18}
-              transmission={0.35}
+              color="#7FA391"
+              roughness={0.32}
+              metalness={0.14}
+              transmission={0.3}
               transparent
-              opacity={0.22}
+              opacity={0.18}
               wireframe={i % 2 === 1}
             />
           </mesh>
@@ -113,10 +113,10 @@ function GlacialCrystals() {
           />
         </bufferGeometry>
         <pointsMaterial
-          size={0.035}
-          color="#B8C4CF"
+          size={0.032}
+          color="#7FA391"
           transparent
-          opacity={0.32}
+          opacity={0.26}
           depthWrite={false}
         />
       </points>

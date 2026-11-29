@@ -40,7 +40,7 @@ export default function DeviceToggle({
               device.isOn
                 ? isFan
                   ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
-                  : 'bg-[#ff9f0a]/15 text-[#ff9f0a] shadow-[0_0_20px_rgba(255,159,10,0.35)]'
+                  : 'bg-[var(--status-amber)]/15 text-[var(--status-amber)] shadow-[0_0_16px_rgba(217,167,96,0.22)]'
                 : 'bg-[var(--surface-subtle)] text-[var(--muted)]'
             }`}
           >
@@ -74,7 +74,7 @@ export default function DeviceToggle({
           aria-label={`Toggle ${device.name}`}
           onClick={() => onToggle(device.id)}
           className={`relative inline-flex h-8 w-14 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors duration-200 active:scale-95 after:absolute after:-inset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] md:h-7 md:w-12 md:after:hidden ${
-            device.isOn ? 'bg-[#30d158]' : 'bg-[var(--surface-subtle)]'
+            device.isOn ? 'bg-[var(--status-green)]' : 'bg-[var(--surface-subtle)]'
           }`}
         >
           <motion.span

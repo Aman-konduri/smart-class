@@ -74,9 +74,9 @@ export default function Home() {
   const absentPct = Math.max(0, 100 - presentPct - latePct);
 
   const aqiMeta = getAqiMeta(currentRoom.aqi);
-  const accentColor = theme === 'dark' ? '#B8C4CF' : '#181D24';
-  const axisColor = theme === 'dark' ? '#9BA8B4' : '#52606D';
-  const gridColor = theme === 'dark' ? 'rgba(184,196,207,0.10)' : 'rgba(14,17,22,0.09)';
+  const accentColor = theme === 'dark' ? '#7FA391' : '#4F6F60';
+  const axisColor = theme === 'dark' ? '#8E97A2' : '#59636E';
+  const gridColor = theme === 'dark' ? 'rgba(232,230,225,0.08)' : 'rgba(31,35,40,0.08)';
 
   return (
     <div className="space-y-10 md:space-y-16">
@@ -127,23 +127,23 @@ export default function Home() {
           className="relative mx-auto mt-10 max-w-5xl"
         >
           <HudFrame indexLabel="01 // HARDWARE STAGE" metaRight="LIVE 3D" animateReveal={false}>
-            <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-b from-[#181D24]/90 via-[#12161D]/95 to-[#0E1116] p-3 shadow-[0_32px_70px_-20px_rgba(0,0,0,0.65)] sm:p-5">
-              {/* Soft radial glacial mist behind centered hardware */}
+            <div className="relative overflow-hidden rounded-xl border border-[var(--border)] bg-gradient-to-b from-[#1C2128]/95 via-[#171B22] to-[#12151A] p-3 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] sm:p-5">
+              {/* Soft sage radial mist behind centered hardware */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(184,196,207,0.16),transparent_65%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(127,163,145,0.14),transparent_65%)]"
               />
 
               {/* Segmented Mode Switcher: Interactive 3D vs Studio Visual */}
               <div className="relative z-20 mb-3 flex justify-center">
-                <div className="inline-flex rounded-lg border border-[#B8C4CF]/20 bg-[#0E1116]/75 p-1 backdrop-blur-md">
+                <div className="inline-flex rounded-lg border border-[#E8E6E1]/15 bg-[#12151A]/80 p-1 backdrop-blur-md">
                   <button
                     type="button"
                     onClick={() => setHeroMode('3d')}
                     className={`min-h-[44px] rounded-md px-4 py-1 font-mono text-[11px] uppercase tracking-[0.1em] transition md:min-h-0 md:px-3.5 ${
                       heroMode === '3d'
-                        ? 'bg-[#F0F4F8] text-[#0E1116] font-semibold'
-                        : 'text-[#9BA8B4] hover:text-[#F0F4F8]'
+                        ? 'bg-[#7FA391] text-[#12151A] font-semibold'
+                        : 'text-[#8E97A2] hover:text-[#E8E6E1]'
                     }`}
                   >
                     Interactive 3D
@@ -153,8 +153,8 @@ export default function Home() {
                     onClick={() => setHeroMode('studio')}
                     className={`min-h-[44px] rounded-md px-4 py-1 font-mono text-[11px] uppercase tracking-[0.1em] transition md:min-h-0 md:px-3.5 ${
                       heroMode === 'studio'
-                        ? 'bg-[#F0F4F8] text-[#0E1116] font-semibold'
-                        : 'text-[#9BA8B4] hover:text-[#F0F4F8]'
+                        ? 'bg-[#7FA391] text-[#12151A] font-semibold'
+                        : 'text-[#8E97A2] hover:text-[#E8E6E1]'
                     }`}
                   >
                     Studio Visual
@@ -165,7 +165,7 @@ export default function Home() {
             {heroMode === '3d' ? (
               <Suspense
                 fallback={
-                  <div className="flex h-56 w-full animate-pulse items-center justify-center rounded-2xl bg-[#1c1c1e] text-xs text-[#a1a1a6] sm:h-80">
+                  <div className="flex h-56 w-full animate-pulse items-center justify-center rounded-lg bg-[#1C2128] text-xs text-[#8E97A2] sm:h-80">
                     Loading Interactive Smart Classroom Hardware...
                   </div>
                 }
@@ -174,9 +174,9 @@ export default function Home() {
               </Suspense>
             ) : (
               <AppleImage
-                src="/images/hero-smart-classroom.png"
-                fallbackSrc="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1600&q=85"
-                alt="Floating smart classroom glass sensor pod, matte LED bulb, and brushed-aluminum fan hub"
+                src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=85"
+                fallbackSrc="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=85"
+                alt="Calm modern engineering studio and smart classroom interior bathed in soft natural light"
                 className="aspect-[16/9] max-h-80 w-full"
                 parallax={false}
                 priority
@@ -375,7 +375,7 @@ export default function Home() {
                     type="monotone"
                     dataKey="kwh"
                     name="Energy (kWh)"
-                    stroke="#30d158"
+                    stroke={theme === 'dark' ? '#6AB390' : '#3D8B68'}
                     strokeWidth={2.5}
                     fill="url(#kwhFill)"
                   />
@@ -417,9 +417,9 @@ export default function Home() {
                   <span
                     className={`mt-1 h-2 w-2 shrink-0 rounded-full ${
                       item.type === 'good'
-                        ? 'bg-[#30d158]'
+                        ? 'bg-[var(--status-green)]'
                         : item.type === 'eco'
-                        ? 'bg-[#ff9f0a]'
+                        ? 'bg-[var(--status-amber)]'
                         : 'bg-[var(--accent)]'
                     }`}
                   />

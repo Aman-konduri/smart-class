@@ -241,8 +241,8 @@ function PhysicsClassroomObjects({ lowPower }) {
               <mesh position={[0.46, 0, 0]} rotation={[0.2, 0, 0]}>
                 <boxGeometry args={[0.56, 0.032, 0.17]} />
                 <meshStandardMaterial
-                  color="#2997ff"
-                  emissive="#0071e3"
+                  color="#7FA391"
+                  emissive="#4F6F60"
                   emissiveIntensity={0.25}
                   metalness={0.55}
                   roughness={0.25}
@@ -295,17 +295,17 @@ function PhysicsClassroomObjects({ lowPower }) {
         <mesh>
           <sphereGeometry args={[0.32, seg, seg]} />
           <meshStandardMaterial
-            color="#e5e5ea"
-            emissive="#2997ff"
-            emissiveIntensity={0.35}
-            roughness={0.18}
-            metalness={0.4}
+            color="#E8E6E1"
+            emissive="#7FA391"
+            emissiveIntensity={0.3}
+            roughness={0.22}
+            metalness={0.35}
           />
         </mesh>
         <mesh scale={1.5}>
           <sphereGeometry args={[0.32, 16, 16]} />
           <meshBasicMaterial
-            color="#2997ff"
+            color="#7FA391"
             transparent
             opacity={MOTION_TUNING.BLOOM_HALO_OPACITY}
             blending={THREE.AdditiveBlending}
@@ -315,7 +315,7 @@ function PhysicsClassroomObjects({ lowPower }) {
         </mesh>
         <mesh rotation={[Math.PI / 3, 0.3, 0]}>
           <torusGeometry args={[0.52, 0.02, 12, 48]} />
-          <meshBasicMaterial color="#2997ff" transparent opacity={0.85} />
+          <meshBasicMaterial color="#7FA391" transparent opacity={0.85} />
         </mesh>
       </group>
     </group>
@@ -383,7 +383,7 @@ export default function Scene3D({ className = 'h-72 w-full' }) {
       <div
         className={`${className} flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-[#1c1c1e] p-6 text-center`}
       >
-        <Cpu className="h-10 w-10 text-[#2997ff]" />
+        <Cpu className="h-10 w-10 text-[#7FA391]" />
         <p className="mt-2 text-xs font-medium text-[#a1a1a6]">
           Smart Classroom Hardware Core (Reduced Motion)
         </p>

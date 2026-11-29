@@ -19,16 +19,16 @@ export const DEPTH_REVEAL = {
 };
 
 export const MOTION_TUNING = {
-  // 1. Igloo.inc Glacial Palette + Crisp Status Accents
+  // 1. Low-Strain Muted Sage + Warm Charcoal/Slate Palette
   COLORS: {
-    primaryBlue: '#9BA8B4',
-    darkAccentBlue: '#B8C4CF',
-    iceWhite: '#F0F4F8',
-    charcoal: '#0E1116',
-    glacialSlate: '#181D24',
-    warmBulb: '#E6B87A',
-    thermoCoral: '#E07A7A',
-    statusGreen: '#6FD4A8',
+    primaryBlue: '#4F6F60',
+    darkAccentBlue: '#7FA391',
+    iceWhite: '#E8E6E1',
+    charcoal: '#12151A',
+    glacialSlate: '#1C2128',
+    warmBulb: '#D9A760',
+    thermoCoral: '#D67878',
+    statusGreen: '#6AB390',
   },
 
   // 2. Fast Minimal Preloader (< 1.5s)

@@ -37,10 +37,10 @@ export default {
           amber: 'var(--status-amber)',
           red: 'var(--status-red)',
         },
-        /* Legacy aliases remapped cleanly to glacial charcoal + frosted slate */
-        navy: { 950: '#0E1116', 900: '#181D24', 800: '#232A35', 700: '#323C4B' },
-        electric: { 400: '#B8C4CF', 500: '#9BA8B4', 600: '#7D8E9E' },
-        tealaccent: { 400: '#C8D6E2', 500: '#9BA8B4' },
+        /* Legacy aliases remapped cleanly to muted charcoal + sage palette */
+        navy: { 950: '#12151A', 900: '#1C2128', 800: '#222831', 700: '#2F3640' },
+        electric: { 400: '#7FA391', 500: '#4F6F60', 600: '#3E5A4D' },
+        tealaccent: { 400: '#93B5A4', 500: '#4F6F60' },
       },
       borderRadius: {
         '3xl': '0.75rem', /* Crisp architectural brutalist-minimal corners */

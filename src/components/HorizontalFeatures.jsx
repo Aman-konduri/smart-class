@@ -121,27 +121,27 @@ export default function HorizontalFeatures() {
             >
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold tracking-widest text-sky-500 dark:text-tealaccent-400">
+                  <span className="font-mono text-xs font-bold tracking-widest text-[var(--accent)]">
                     MODULE {item.step}
                   </span>
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-navy-950/40 text-sky-400">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--accent)]">
                     <Icon className="h-5 w-5" />
                   </div>
                 </div>
 
-                <h3 className="mt-5 font-display text-xl font-bold text-slate-900 dark:text-white">
+                <h3 className="mt-5 font-display text-xl font-bold text-[var(--text)]">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                <p className="mt-2.5 text-sm leading-relaxed text-[var(--muted)]">
                   {item.description}
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-slate-200/60 pt-4 dark:border-slate-800/80">
-                <span className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-300">
+              <div className="mt-6 flex items-center justify-between border-t border-[var(--border)] pt-4">
+                <span className="font-mono text-xs font-semibold text-[var(--status-green)]">
                   {item.metric}
                 </span>
-                <span className="text-[11px] font-medium text-slate-400">
+                <span className="text-[11px] font-medium text-[var(--muted)]">
                   Active Node
                 </span>
               </div>

@@ -28,7 +28,7 @@ export function SkeletonGrid({ count = 8 }) {
 export function EmptyState({ title, description, action }) {
   return (
     <div className="glass-card flex flex-col items-center justify-center px-6 py-12 text-center">
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-500/25 bg-sky-500/10 text-sky-500 dark:text-tealaccent-400">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--accent-soft)] text-[var(--accent)]">
         <Inbox className="h-6 w-6" aria-hidden="true" />
       </div>
       <h3 className="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">
@@ -49,9 +49,9 @@ export function ErrorState({ message, onRetry }) {
   return (
     <div
       role="alert"
-      className="glass-card border-rose-500/30 bg-rose-500/5 p-6 text-center"
+      className="glass-card border-[var(--status-red)]/30 bg-[var(--status-red)]/5 p-6 text-center"
     >
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-500">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--status-red)]/15 text-[var(--status-red)]">
         <AlertOctagon className="h-6 w-6" aria-hidden="true" />
       </div>
       <h3 className="mt-3 font-display text-base font-bold text-slate-900 dark:text-white">

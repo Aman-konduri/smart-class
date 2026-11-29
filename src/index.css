@@ -3,48 +3,48 @@
 @tailwind utilities;
 
 /**
- * Igloo.inc-Inspired Glacial Brutalist-Minimalism Design System
- * Cool frosted slate grays (#9BA8B4, #B8C4CF), deep glacial charcoal (#0E1116, #181D24),
- * crisp ice-white (#F0F4F8), translucent blurred glass, and hairline 1px borders.
+ * Low-Strain 60-30-10 Editorial Design System (Light & Dark Themes)
+ * Light: Warm Off-White (#F8F7F4), Soft Stone (#EFECE6), Muted Sage (#4F6F60)
+ * Dark:  Muted Charcoal (#12151A), Slate (#1C2128), Desaturated Sage (#7FA391)
  */
 :root {
-  --bg: #e6ecf2;
-  --bg-elevated: #f0f4f8;
-  --card: rgba(255, 255, 255, 0.62);
-  --card-solid: #f4f7fa;
-  --surface-subtle: rgba(14, 17, 22, 0.055);
-  --nav-bg: rgba(230, 236, 242, 0.82);
-  --text: #0e1116;
-  --muted: #52606d;
-  --border: rgba(14, 17, 22, 0.13);
-  --border-hover: rgba(14, 17, 22, 0.34);
-  --accent: #181d24;
-  --accent-hover: #0e1116;
-  --accent-soft: rgba(24, 29, 36, 0.08);
-  --grid-line: rgba(14, 17, 22, 0.045);
-  --status-green: #16a34a;
-  --status-amber: #d97706;
-  --status-red: #dc2626;
+  --bg: #F8F7F4;
+  --bg-elevated: #EFECE6;
+  --card: rgba(255, 255, 255, 0.85);
+  --card-solid: #FFFFFF;
+  --surface-subtle: #EFECE6;
+  --nav-bg: rgba(248, 247, 244, 0.86);
+  --text: #1F2328;
+  --muted: #59636E;
+  --border: rgba(31, 35, 40, 0.11);
+  --border-hover: rgba(79, 111, 96, 0.42);
+  --accent: #4F6F60;
+  --accent-hover: #3E5A4D;
+  --accent-soft: rgba(79, 111, 96, 0.11);
+  --grid-line: rgba(31, 35, 40, 0.04);
+  --status-green: #3D8B68;
+  --status-amber: #C68B3C;
+  --status-red: #C25959;
 }
 
 .dark {
-  --bg: #0e1116;
-  --bg-elevated: #181d24;
-  --card: rgba(255, 255, 255, 0.06);
-  --card-solid: #151a22;
-  --surface-subtle: rgba(184, 196, 207, 0.08);
-  --nav-bg: rgba(14, 17, 22, 0.78);
-  --text: #f0f4f8;
-  --muted: #9ba8b4;
-  --border: rgba(184, 196, 207, 0.14);
-  --border-hover: rgba(240, 244, 248, 0.36);
-  --accent: #b8c4cf;
-  --accent-hover: #f0f4f8;
-  --accent-soft: rgba(184, 196, 207, 0.12);
-  --grid-line: rgba(184, 196, 207, 0.045);
-  --status-green: #5ce1a8;
-  --status-amber: #f0b866;
-  --status-red: #f06c6c;
+  --bg: #12151A;
+  --bg-elevated: #1C2128;
+  --card: rgba(28, 33, 40, 0.82);
+  --card-solid: #1C2128;
+  --surface-subtle: #222831;
+  --nav-bg: rgba(18, 21, 26, 0.84);
+  --text: #E8E6E1;
+  --muted: #8E97A2;
+  --border: rgba(232, 230, 225, 0.11);
+  --border-hover: rgba(127, 163, 145, 0.42);
+  --accent: #7FA391;
+  --accent-hover: #93B5A4;
+  --accent-soft: rgba(127, 163, 145, 0.14);
+  --grid-line: rgba(232, 230, 225, 0.035);
+  --status-green: #6AB390;
+  --status-amber: #D9A760;
+  --status-red: #D67878;
 }
 
 @layer base {
@@ -173,10 +173,10 @@
       focus:border-[var(--border-hover)] focus:ring-2 focus:ring-[var(--accent-soft)];
   }
 
-  /* Primary Brutalist-Minimal Button (Crisp Ice-White in Dark, Deep Charcoal in Light) */
+  /* Primary Muted Sage Button (Low-strain accent, no neon glow) */
   .btn-primary {
-    background-color: var(--text);
-    color: var(--bg);
+    background-color: var(--accent);
+    color: #F8F7F4;
     border: 1px solid transparent;
     transition:
       transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -184,9 +184,9 @@
       box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
       opacity 220ms ease;
     @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.08em]
-      hover:shadow-[0_0_24px_rgba(184,196,207,0.28)] active:scale-[0.97]
+      hover:bg-[var(--accent-hover)] active:scale-[0.97]
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] focus-visible:ring-offset-2
-      dark:focus-visible:ring-offset-[#0E1116] disabled:opacity-45 disabled:pointer-events-none;
+      dark:text-[#12151A] dark:focus-visible:ring-offset-[#12151A] disabled:opacity-45 disabled:pointer-events-none;
   }
 
   .btn-secondary {

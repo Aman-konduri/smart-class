@@ -11,10 +11,11 @@ const EDITORIAL_FEATURES = [
     title: 'Presence, measured without cameras.',
     description:
       'A single ceiling-mounted 60GHz radar and air-quality pod tracks room occupancy, CO2, and PM2.5 in real time—respecting student privacy while keeping classrooms fresh and comfortable.',
-    image: '/images/feature-occupancy-sensor.png',
+    image:
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85',
     fallback:
-      'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Minimalist matte-white and brushed-aluminum ceiling occupancy and air-quality sensor pod',
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Minimalist architectural interior with calm natural lighting and ceiling environmental sensors',
     ctaLabel: 'Explore Live Telemetry',
     ctaTo: '/settings',
   },
@@ -23,10 +24,11 @@ const EDITORIAL_FEATURES = [
     title: 'Brilliant light. Effortless efficiency.',
     description:
       'Ambient lux photodiodes balance natural window sunlight with overhead LED zones automatically—cutting idle lecture-hall electricity waste by up to 24% every week.',
-    image: '/images/feature-smart-lighting.png',
+    image:
+      'https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=85',
     fallback:
-      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Modern minimalist engineering college smart lecture hall with linear daylight-adaptive LED lighting',
+      'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Sunlit modern academic studio with natural daylight and balanced linear overhead lighting',
     ctaLabel: 'Inspect Energy Analytics',
     ctaTo: '/energy',
   },
@@ -35,10 +37,11 @@ const EDITORIAL_FEATURES = [
     title: 'Attendance taken in a fraction of a second.',
     description:
       'Dual-antenna doorway terminals verify student badges as they walk in, automatically logging arrival timestamps, flagging late entries, and preparing one-click CSV sheets for faculty.',
-    image: '/images/feature-rfid-hub.png',
+    image:
+      'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1400&q=85',
     fallback:
-      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85',
-    alt: 'Anodized space-black glass RFID smart classroom attendance reader with a glowing blue confirmation ring',
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=85',
+    alt: 'Clean modern desk workspace with smart classroom attendance terminal and faculty hardware',
     ctaLabel: 'Open Attendance Log',
     ctaTo: '/attendance',
   },

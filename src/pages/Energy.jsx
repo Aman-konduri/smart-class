@@ -36,8 +36,10 @@ export default function Energy() {
 
   // TODO: Fetch from GET /api/v1/energy?range=${period}
   const activeData = ENERGY_DATASETS[period];
-  const axisColor = theme === 'dark' ? '#94a3b8' : '#64748b';
-  const gridColor = theme === 'dark' ? 'rgba(148,163,184,0.12)' : 'rgba(100,116,139,0.15)';
+  const axisColor = theme === 'dark' ? '#8E97A2' : '#59636E';
+  const gridColor = theme === 'dark' ? 'rgba(232,230,225,0.08)' : 'rgba(31,35,40,0.08)';
+  const sageColor = theme === 'dark' ? '#7FA391' : '#4F6F60';
+  const slateColor = theme === 'dark' ? '#8E97A2' : '#59636E';
 
   return (
     <div className="space-y-6">
@@ -127,9 +129,9 @@ export default function Energy() {
                     type="monotone"
                     dataKey="kwh"
                     name="Usage"
-                    stroke="#38bdf8"
+                    stroke={sageColor}
                     strokeWidth={3}
-                    dot={{ r: 4, fill: '#2dd4bf' }}
+                    dot={{ r: 4, fill: sageColor }}
                     activeDot={{ r: 6 }}
                     animationDuration={650}
                   />
@@ -185,14 +187,14 @@ export default function Energy() {
               <Bar
                 dataKey="current"
                 name="Actual Smart Usage"
-                fill="#2dd4bf"
+                fill={sageColor}
                 radius={[6, 6, 0, 0]}
                 animationDuration={650}
               />
               <Bar
                 dataKey="baseline"
                 name="Manual Baseline"
-                fill="#3b82f6"
+                fill={slateColor}
                 opacity={0.45}
                 radius={[6, 6, 0, 0]}
                 animationDuration={650}

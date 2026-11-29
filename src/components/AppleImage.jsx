@@ -68,6 +68,12 @@ export default function AppleImage({
           loaded ? 'scale-100 blur-0 opacity-100' : 'scale-105 blur-xl opacity-0'
         }`}
       />
+
+      {/* Subtle warm/charcoal tonal overlay for cohesive palette blending */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#12151A]/30 via-transparent to-[#F8F7F4]/10 dark:from-[#12151A]/45 dark:to-transparent"
+      />
     </motion.div>
   );
 }
